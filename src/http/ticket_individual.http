@@ -1,0 +1,101 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los tickets individuales activos
+GET {{baseUrl}}/api/tickets/individual/public
+
+### Obtener un ticket individual por ID
+GET {{baseUrl}}/api/tickets/individual/public/1
+
+### Crear un nuevo ticket individual
+POST {{baseUrl}}/api/tickets/individual/public
+Content-Type: application/json
+
+{
+  "vehicle_plate": "ABC125",
+  "parking_lot_name": "Parqueadero Central",
+  "plaza_number": 1,
+  "entry_date": "2025-10-12",
+  "entry_time": "08:30",
+  "client_name": "Uribe",
+  "vehicle_type": "carro",
+  "assigned_plaza": "Piso 1",
+  "status": "activo"
+}
+
+### Actualizar un ticket individual
+PATCH {{baseUrl}}/api/tickets/individual/public/1
+Content-Type: application/json
+
+{
+  "vehicle_plate": "ABC123",
+  "parking_lot_name": "Parqueadero Central",
+  "plaza_number": 5,
+  "entry_date": "2025-10-12",
+  "entry_time": "09:00",
+  "client_name": "Juan Perez",
+  "vehicle_type": "carro",
+  "assigned_plaza": "Piso 1",
+  "status": "activo"
+}
+
+### Eliminar un ticket individual físicamente
+DELETE {{baseUrl}}/api/tickets/individual/public/1
+
+### Marcar un ticket individual como salido (lógicamente)
+DELETE {{baseUrl}}/api/tickets/individual/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los tickets individuales activos
+GET {{baseUrl}}/api/tickets/individual
+Authorization: Bearer {{token}}
+
+### Obtener un ticket individual por ID
+GET {{baseUrl}}/api/tickets/individual/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo ticket individual
+POST {{baseUrl}}/api/tickets/individual
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicle_plate": "ABC123",
+  "parking_lot_name": "Parqueadero Central",
+  "plaza_number": 5,
+  "entry_date": "2025-10-12",
+  "entry_time": "08:30",
+  "client_name": "Juan Perez",
+  "vehicle_type": "carro",
+  "assigned_plaza": "Piso 1",
+  "status": "activo"
+}
+
+### Actualizar un ticket individual
+PATCH {{baseUrl}}/api/tickets/individual/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicle_plate": "ABC123",
+  "parking_lot_name": "Parqueadero Central",
+  "plaza_number": 5,
+  "entry_date": "2025-10-12",
+  "entry_time": "09:00",
+  "client_name": "Juan Perez",
+  "vehicle_type": "carro",
+  "assigned_plaza": "Piso 1",
+  "status": "activo"
+}
+
+### Eliminar un ticket individual físicamente
+DELETE {{baseUrl}}/api/tickets/individual/1
+Authorization: Bearer {{token}}
+
+### Marcar un ticket individual como salido (lógicamente)
+DELETE {{baseUrl}}/api/tickets/individual/1/logic
+Authorization: Bearer {{token}}

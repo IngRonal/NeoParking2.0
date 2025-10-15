@@ -1,0 +1,81 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los pagos de una suscripción
+GET {{baseUrl}}/api/payments/public
+
+### Obtener un pago por ID
+GET {{baseUrl}}/api/payments/public/1
+
+### Crear un nuevo pago
+POST {{baseUrl}}/api/payments/public
+Content-Type: application/json
+
+{
+  "subscription_id": 2,
+  "amount_paid": 50000,
+  "payment_method": "efectivo",
+  "payment_date": "2025-10-12T12:30:00"
+}
+
+### Actualizar un pago
+PATCH {{baseUrl}}/api/payments/public/1
+Content-Type: application/json
+
+{
+  "subscription_id": 1,
+  "amount_paid": 55000,
+  "payment_method": "tarjeta",
+  "payment_date": "2025-10-12T13:00:00"
+}
+
+### Eliminar un pago físicamente
+DELETE {{baseUrl}}/api/payments/public/1
+
+### Eliminar un pago lógicamente (marcar como "deleted")
+DELETE {{baseUrl}}/api/payments/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los pagos de una suscripción
+GET {{baseUrl}}/api/payments?subscription_id=1
+Authorization: Bearer {{token}}
+
+### Obtener un pago por ID
+GET {{baseUrl}}/api/payments/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo pago
+POST {{baseUrl}}/api/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "subscription_id": 1,
+  "amount_paid": 50000,
+  "payment_method": "efectivo",
+  "payment_date": "2025-10-12T12:30:00"
+}
+
+### Actualizar un pago
+PATCH {{baseUrl}}/api/payments/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "subscription_id": 1,
+  "amount_paid": 55000,
+  "payment_method": "tarjeta",
+  "payment_date": "2025-10-12T13:00:00"
+}
+
+### Eliminar un pago físicamente
+DELETE {{baseUrl}}/api/payments/1
+Authorization: Bearer {{token}}
+
+### Eliminar un pago lógicamente (marcar como "deleted")
+DELETE {{baseUrl}}/api/payments/1/logic
+Authorization: Bearer {{token}}

@@ -1,0 +1,89 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDk5MTY4LCJleHAiOjE3NjA0OTk3Njh9.ujxPSAjuLmelM9-ihoYI5JS-TRSYnlTsatvPD0Y5Btg
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los vehículos
+GET {{baseUrl}}/api/vehicles/public
+
+### Obtener vehículo por ID
+GET {{baseUrl}}/api/vehicles/public/1
+
+### Crear un nuevo vehículo
+POST {{baseUrl}}/api/vehicles/public
+Content-Type: application/json
+
+{
+  "plate": "ABC129",
+  "model": "Nissan Versa",
+  "brand": "Nissan",
+  "vehicle_type": "carro",
+  "client_name": "Beatriz Gomez",
+  "status": "ACTIVE"
+}
+
+### Actualizar un vehículo
+PATCH {{baseUrl}}/api/vehicles/public/3
+Content-Type: application/json
+
+{
+  "plate": "ABC129",
+  "model": "Nissan Versa",
+  "brand": "Nissan",
+  "vehicle_type": "motocicleta",
+  "client_name": "Beatriz Barraza",
+  "status": "ACTIVE"
+}
+
+### Eliminar un vehículo físicamente
+DELETE {{baseUrl}}/api/vehicles/public/1
+
+### Eliminar un vehículo lógicamente
+DELETE {{baseUrl}}/api/vehicles/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los vehículos
+GET {{baseUrl}}/api/vehicles
+Authorization: Bearer {{token}}
+
+### Obtener vehículo por ID
+GET {{baseUrl}}/api/vehicles/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo vehículo
+POST {{baseUrl}}/api/vehicles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plate": "ABC123",
+  "model": "Nissan Versa",
+  "brand": "Nissan",
+  "vehicle_type": "carro",
+  "client_name": "Esneider Payarez",
+  "status": "ACTIVE"
+}
+
+### Actualizar un vehículo
+PATCH {{baseUrl}}/api/vehicles/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plate": "ABC123",
+  "model": "Nissan Versa Updated",
+  "brand": "Nissan",
+  "vehicle_type": "motocicleta",
+  "client_name": "Esneider Payarez",
+  "status": "ACTIVE"
+}
+
+### Eliminar un vehículo físicamente
+DELETE {{baseUrl}}/api/vehicles/1
+Authorization: Bearer {{token}}
+
+### Eliminar un vehículo lógicamente
+DELETE {{baseUrl}}/api/vehicles/1/logic
+Authorization: Bearer {{token}}

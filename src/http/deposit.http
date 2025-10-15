@@ -1,0 +1,85 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los abonos
+GET {{baseUrl}}/api/abonos/public
+
+### Obtener un abono por ID
+GET {{baseUrl}}/api/abonos/public/1
+
+### Crear un nuevo abono
+POST {{baseUrl}}/api/abonos/public
+Content-Type: application/json
+
+{
+  "subscription_id": 3,
+  "amount_paid": 50000,
+  "payment_method": "efectivo",
+  "payment_date": "2025-10-12T08:30:00",
+  "status": "active"
+}
+
+### Actualizar un abono
+PATCH {{baseUrl}}/api/abonos/public/1
+Content-Type: application/json
+
+{
+  "subscription_id": 1,
+  "amount_paid": 60000,
+  "payment_method": "tarjeta",
+  "payment_date": "2025-10-12T12:00:00",
+  "status": "active"
+}
+
+### Eliminar un abono físicamente
+DELETE {{baseUrl}}/api/abonos/public/1
+
+### Eliminar un abono lógicamente
+DELETE {{baseUrl}}/api/abonos/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los abonos
+GET {{baseUrl}}/api/abonos
+Authorization: Bearer {{token}}
+
+### Obtener un abono por ID
+GET {{baseUrl}}/api/abonos/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo abono
+POST {{baseUrl}}/api/abonos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "subscription_id": 1,
+  "amount_paid": 50000,
+  "payment_method": "efectivo",
+  "payment_date": "2025-10-12T08:30:00",
+  "status": "active"
+}
+
+### Actualizar un abono
+PATCH {{baseUrl}}/api/abonos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "subscription_id": 1,
+  "amount_paid": 60000,
+  "payment_method": "tarjeta",
+  "payment_date": "2025-10-12T12:00:00",
+  "status": "active"
+}
+
+### Eliminar un abono físicamente
+DELETE {{baseUrl}}/api/abonos/1
+Authorization: Bearer {{token}}
+
+### Eliminar un abono lógicamente
+DELETE {{baseUrl}}/api/abonos/1/logic
+Authorization: Bearer {{token}}

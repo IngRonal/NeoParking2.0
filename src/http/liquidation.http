@@ -1,0 +1,105 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todas las liquidaciones pendientes
+GET {{baseUrl}}/api/liquidations/public
+
+### Obtener una liquidación por ID
+GET {{baseUrl}}/api/liquidations/public/1
+
+### Crear una nueva liquidación
+POST {{baseUrl}}/api/liquidations/public
+Content-Type: application/json
+
+{
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "exit_date": "2025-10-12T12:00:00",
+  "exit_time": "12:30",
+  "total_to_pay": 50000,
+  "tariff_applied": 15,
+  "excess_amount": 0,
+  "amount_paid": 50000,
+  "payment_status": "cancelado",
+  "payment_method": "efectivo"
+}
+
+### Actualizar una liquidación
+PATCH {{baseUrl}}/api/liquidations/public/1
+Content-Type: application/json
+
+{
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "exit_date": "2025-10-12T13:00:00",
+  "exit_time": "13:30",
+  "total_to_pay": 55000,
+  "tariff_applied": 1,
+  "excess_amount": 5000,
+  "amount_paid": 55000,
+  "payment_status": "pago",
+  "payment_method": "tarjeta"
+}
+
+### Eliminar una liquidación físicamente
+DELETE {{baseUrl}}/api/liquidations/public/1
+
+### Marcar una liquidación como eliminada (lógicamente)
+DELETE {{baseUrl}}/api/liquidations/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todas las liquidaciones pendientes
+GET {{baseUrl}}/api/liquidations
+Authorization: Bearer {{token}}
+
+### Obtener una liquidación por ID
+GET {{baseUrl}}/api/liquidations/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva liquidación
+POST {{baseUrl}}/api/liquidations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "exit_date": "2025-10-12T12:00:00",
+  "exit_time": "12:30",
+  "total_to_pay": 50000,
+  "tariff_applied": 1,
+  "excess_amount": 0,
+  "amount_paid": 50000,
+  "payment_status": "pendiente",
+  "payment_method": "efectivo"
+}
+
+### Actualizar una liquidación
+PATCH {{baseUrl}}/api/liquidations/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "exit_date": "2025-10-12T13:00:00",
+  "exit_time": "13:30",
+  "total_to_pay": 55000,
+  "tariff_applied": 1,
+  "excess_amount": 5000,
+  "amount_paid": 55000,
+  "payment_status": "pago",
+  "payment_method": "tarjeta"
+}
+
+### Eliminar una liquidación físicamente
+DELETE {{baseUrl}}/api/liquidations/1
+Authorization: Bearer {{token}}
+
+### Marcar una liquidación como eliminada (lógicamente)
+DELETE {{baseUrl}}/api/liquidations/1/logic
+Authorization: Bearer {{token}}

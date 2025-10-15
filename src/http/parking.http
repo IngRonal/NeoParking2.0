@@ -1,0 +1,85 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDk5MTY4LCJleHAiOjE3NjA0OTk3Njh9.ujxPSAjuLmelM9-ihoYI5JS-TRSYnlTsatvPD0Y5Btg
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los parquesadero activos
+GET {{baseUrl}}/api/parking-lots/public
+
+### Obtener parqueadero por ID
+GET {{baseUrl}}/api/parking-lots/public/1
+
+### Crear un nuevo parqueadero
+POST {{baseUrl}}/api/parking-lots/public
+Content-Type: application/json
+
+{
+  "name": "Parqueadero Unicenter",
+  "location": "Calle 15",
+  "total_capacity": 150,
+  "available_capacity": 45,
+  "status": "ACTIVE"
+}
+
+### Actualizar un parqueadero
+PATCH {{baseUrl}}/api/parking-lots/public/1
+Content-Type: application/json
+
+{
+  "name": "Parqueadero Central Actualizado",
+  "location": "Calle 123 #45-67",
+  "total_capacity": 60,
+  "available_capacity": 60,
+  "status": "ACTIVE"
+}
+
+### Eliminar un parqueadero físicamente
+DELETE {{baseUrl}}/api/parking-lots/public/1
+
+### Eliminar un parqueadero lógicamente
+DELETE {{baseUrl}}/api/parking-lots/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los parquesadero activos
+GET {{baseUrl}}/api/parking-lots
+Authorization: Bearer {{token}}
+
+### Obtener parqueadero por ID
+GET {{baseUrl}}/api/parking-lots/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo parqueadero
+POST {{baseUrl}}/api/parking-lots
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Parqueadero Central",
+  "location": "Calle 123 #45-67",
+  "total_capacity": 50,
+  "available_capacity": 50,
+  "status": "ACTIVE"
+}
+
+### Actualizar un parqueadero
+PATCH {{baseUrl}}/api/parking-lots/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Parqueadero Central Actualizado",
+  "location": "Calle 123 #45-67",
+  "total_capacity": 60,
+  "available_capacity": 60,
+  "status": "ACTIVE"
+}
+
+### Eliminar un parqueadero físicamente
+DELETE {{baseUrl}}/api/parking-lots/1
+Authorization: Bearer {{token}}
+
+### Eliminar un parqueadero lógicamente
+DELETE {{baseUrl}}/api/parking-lots/1/logic
+Authorization: Bearer {{token}}

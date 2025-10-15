@@ -1,0 +1,97 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todas las suscripciones
+GET {{baseUrl}}/api/subscriptions/public
+
+### Obtener una suscripción por ID
+GET {{baseUrl}}/api/subscriptions/public/1
+
+### Crear una nueva suscripción
+POST {{baseUrl}}/api/subscriptions/public
+Content-Type: application/json
+
+{
+  "client_name": "Beatriz Gomez",
+  "subscription_type": "Mensual",
+  "start_date": "2025-10-14",
+  "end_date": "2025-11-14",
+  "amount": 150000,
+  "access_limit": 15,
+  "status": "activo",
+  "vehicle_plates": ["ABC129"]
+}
+
+### Actualizar una suscripción
+PATCH {{baseUrl}}/api/subscriptions/public/2
+Content-Type: application/json
+
+{
+ "client_name": "Beatriz Barraza",
+  "subscription_type": "Mensual",
+  "start_date": "2025-10-14",
+  "end_date": "2025-11-14",
+  "amount": 150000,
+  "access_limit": 15,
+  "status": "cancelado",
+  "vehicle_plates": ["ABC129"]
+}
+
+### Eliminar una suscripción físicamente
+DELETE {{baseUrl}}/api/subscriptions/1
+
+### Cancelar una suscripción (lógica, cambia status a "cancelado")
+DELETE {{baseUrl}}/api/subscriptions/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todas las suscripciones
+GET {{baseUrl}}/api/subscriptions
+Authorization: Bearer {{token}}
+
+### Obtener una suscripción por ID
+GET {{baseUrl}}/api/subscriptions/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva suscripción
+POST {{baseUrl}}/api/subscriptions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "client_name": "Empresa ABC",
+  "subscription_type": "Mensual",
+  "start_date": "2025-10-12",
+  "end_date": "2025-11-12",
+  "amount": 150000,
+  "access_limit": 2,
+  "status": "activo",
+  "vehicle_plates": ["ABC123", "XYZ987"]
+}
+
+### Actualizar una suscripción
+PATCH {{baseUrl}}/api/subscriptions/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "client_name": "Empresa ABC Actualizada",
+  "subscription_type": "Mensual Premium",
+  "start_date": "2025-10-12",
+  "end_date": "2025-11-12",
+  "amount": 180000,
+  "access_limit": 3,
+  "status": "activo",
+  "vehicle_plates": ["ABC123", "XYZ987", "LMN456"]
+}
+
+### Eliminar una suscripción físicamente
+DELETE {{baseUrl}}/api/subscriptions/1
+Authorization: Bearer {{token}}
+
+### Cancelar una suscripción (lógica, cambia status a "cancelado")
+DELETE {{baseUrl}}/api/subscriptions/1/logic
+Authorization: Bearer {{token}}

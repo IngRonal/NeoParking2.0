@@ -1,0 +1,92 @@
+@baseUrl = http://localhost:3000
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDk5MTY4LCJleHAiOjE3NjA0OTk3Njh9.ujxPSAjuLmelM9-ihoYI5JS-TRSYnlTsatvPD0Y5Btg
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los clientes
+GET {{baseUrl}}/api/clients/public
+
+### Obtener cliente por ID
+GET {{baseUrl}}/api/clients/public/1
+
+### Crear un nuevo cliente
+POST {{baseUrl}}/api/clients/public
+Content-Type: application/json
+
+{
+  "name": "Beatriz Barraza",
+  "address": "Cll 22c",
+  "phone": "3116521578",
+  "email": "barraza@gmail.com",
+  "password": "12345678",
+  "client_type": "corporate",
+  "status": "ACTIVE"
+}
+
+### Actualizar un cliente
+PATCH {{baseUrl}}/api/clients/public/1
+Content-Type: application/json
+
+{
+ "name": "Beatriz Gomez",
+  "address": "Cll 22c",
+  "phone": "3116521578",
+  "email": "barraza@gmail.com",
+  "password": "12345678",
+  "client_type": "corporate",
+  "status": "ACTIVE"
+}
+
+### Eliminar un cliente físicamente
+DELETE {{baseUrl}}/api/clients/public/4
+
+### Eliminar un cliente lógicamente
+DELETE {{baseUrl}}/api/clients/public/1/logic
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los clientes
+GET {{baseUrl}}/api/clients
+Authorization: Bearer {{token}}
+
+### Obtener cliente por ID
+GET {{baseUrl}}/api/clients/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo cliente
+POST {{baseUrl}}/api/clients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Esneider Payarez",
+  "address": "Km 1",
+  "phone": "3001234567",
+  "email": "paya@gmail.com",
+  "password": "12345678",
+  "client_type": "individual",
+  "status": "ACTIVE"
+}
+
+### Actualizar un cliente
+PATCH {{baseUrl}}/api/clients/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Juan Perez Actualizado",
+  "address": "Calle 456",
+  "phone": "3007654321",
+  "email": "juan.perez@example.com",
+  "password": "654321",
+  "status": "ACTIVE"
+}
+
+### Eliminar un cliente físicamente
+DELETE {{baseUrl}}/api/clients/1
+Authorization: Bearer {{token}}
+
+### Eliminar un cliente lógicamente
+DELETE {{baseUrl}}/api/clients/1/logic
+Authorization: Bearer {{token}}

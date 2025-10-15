@@ -1,0 +1,80 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los accesos
+GET {{baseUrl}}/api/access/public
+
+### Obtener acceso por ID
+GET {{baseUrl}}/api/access/public/1
+
+### Crear un nuevo acceso
+POST {{baseUrl}}/api/access/public
+Content-Type: application/json
+
+{
+  "ticket_id": 1,
+  "ticket_type": "subscription",
+  "access_type": "entry",
+  "date_time": "2025-10-12T08:30:00"
+}
+
+### Actualizar un acceso
+PATCH {{baseUrl}}/api/access/public/1
+Content-Type: application/json
+
+{
+  "ticket_id": 1,
+  "ticket_type": "individual",
+  "access_type": "exit",
+  "date_time": "2025-10-12T12:00:00"
+}
+
+### Eliminar un acceso físicamente
+DELETE {{baseUrl}}/api/access/public/1
+
+### Eliminar un acceso lógicamente
+DELETE {{baseUrl}}/api/access/public/1/logic
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los accesos
+GET {{baseUrl}}/api/access
+Authorization: Bearer {{token}}
+
+### Obtener acceso por ID
+GET {{baseUrl}}/api/access/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo acceso
+POST {{baseUrl}}/api/access
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ticket_id": 1,
+  "ticket_type": "subscription",
+  "access_type": "entry",
+  "date_time": "2025-10-12T08:30:00"
+}
+
+### Actualizar un acceso
+PATCH {{baseUrl}}/api/access/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ticket_id": 1,
+  "ticket_type": "individual",
+  "access_type": "exit",
+  "date_time": "2025-10-12T12:00:00"
+}
+
+### Eliminar un acceso físicamente
+DELETE {{baseUrl}}/api/access/1
+Authorization: Bearer {{token}}
+
+### Eliminar un acceso lógicamente
+DELETE {{baseUrl}}/api/access/1/logic
+Authorization: Bearer {{token}}

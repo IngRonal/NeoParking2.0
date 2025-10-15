@@ -1,0 +1,29 @@
+### auth.http
+
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Registrar un nuevo usuario
+POST {{baseUrl}}/api/register
+Content-Type: application/json
+
+{
+  "username": "ronald",
+  "email": "ronald@gmail.com",
+  "password": "123456",
+  "is_active": "ACTIVE",
+  "avatar": "avatar.jpg"
+}
+
+### Iniciar sesión
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "ronal@gmail.com",
+  "password": "12345678"
+}
+
+### ================== RUTAS CON AUTENTICACIÓN ==================

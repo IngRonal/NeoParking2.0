@@ -1,0 +1,83 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todas las tarifas
+GET {{baseUrl}}/api/tariffs/public
+
+### Obtener una tarifa por ID
+GET {{baseUrl}}/api/tariffs/public/1
+
+### Crear una nueva tarifa
+POST {{baseUrl}}/api/tariffs/public
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Unicenter",
+  "time_slot_start": "08:00",
+  "time_slot_end": "18:00",
+  "tariff_type": "diurna",
+  "amount": "1500"
+}
+
+### Actualizar una tarifa
+PATCH {{baseUrl}}/api/tariffs/public/2
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Unicenter",
+  "time_slot_start": "09:00",
+  "time_slot_end": "19:00",
+  "tariff_type": "nocturna",
+  "amount": "2000"
+}
+
+### Eliminar una tarifa físicamente
+DELETE {{baseUrl}}/api/tariffs/public/1
+
+### Eliminar una tarifa lógicamente (marcar como INACTIVE)
+DELETE {{baseUrl}}/api/tariffs/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todas las tarifas
+GET {{baseUrl}}/api/tariffs
+Authorization: Bearer {{token}}
+
+### Obtener una tarifa por ID
+GET {{baseUrl}}/api/tariffs/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva tarifa
+POST {{baseUrl}}/api/tariffs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Central",
+  "time_slot_start": "08:00",
+  "time_slot_end": "18:00",
+  "tariff_type": "normal",
+}
+
+### Actualizar una tarifa
+PATCH {{baseUrl}}/api/tariffs/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Central",
+  "time_slot_start": "09:00",
+  "time_slot_end": "19:00",
+  "tariff_type": "premium",
+}
+
+### Eliminar una tarifa físicamente
+DELETE {{baseUrl}}/api/tariffs/1
+Authorization: Bearer {{token}}
+
+### Eliminar una tarifa lógicamente (marcar como INACTIVE)
+DELETE {{baseUrl}}/api/tariffs/1/logic
+Authorization: Bearer {{token}}

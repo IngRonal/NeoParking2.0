@@ -1,0 +1,93 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los incidentes
+GET {{baseUrl}}/api/incidents/public
+
+### Obtener un incidente por ID
+GET {{baseUrl}}/api/incidents/public/1
+
+### Crear un nuevo incidente
+POST {{baseUrl}}/api/incidents/public
+Content-Type: application/json
+
+{
+  "incident_type": "ticket",
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "description": "Vehículo con retraso en la salida",
+  "incident_date": "2025-10-12T09:00:00",
+  "resolution_comments": "Pendiente revisión",
+  "status": "pending"
+}
+
+### Actualizar un incidente
+PATCH {{baseUrl}}/api/incidents/public/1
+Content-Type: application/json
+
+{
+  "incident_type": "ticket",
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "description": "Vehículo revisado",
+  "incident_date": "2025-10-12T10:00:00",
+  "resolution_comments": "Resuelto",
+  "status": "resolved"
+}
+
+### Eliminar un incidente físicamente
+DELETE {{baseUrl}}/api/incidents/public/1
+
+### Eliminar un incidente lógicamente
+DELETE {{baseUrl}}/api/incidents/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los incidentes
+GET {{baseUrl}}/api/incidents
+Authorization: Bearer {{token}}
+
+### Obtener un incidente por ID
+GET {{baseUrl}}/api/incidents/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo incidente
+POST {{baseUrl}}/api/incidents
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "incident_type": "ticket",
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "description": "Vehículo con retraso en la salida",
+  "incident_date": "2025-10-12T09:00:00",
+  "resolution_comments": "Pendiente revisión",
+  "status": "pending"
+}
+
+### Actualizar un incidente
+PATCH {{baseUrl}}/api/incidents/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "incident_type": "ticket",
+  "ticket_type": "subscription",
+  "ticket_id": 1,
+  "description": "Vehículo revisado",
+  "incident_date": "2025-10-12T10:00:00",
+  "resolution_comments": "Resuelto",
+  "status": "resolved"
+}
+
+### Eliminar un incidente físicamente
+DELETE {{baseUrl}}/api/incidents/1
+Authorization: Bearer {{token}}
+
+### Eliminar un incidente lógicamente
+DELETE {{baseUrl}}/api/incidents/1/logic
+Authorization: Bearer {{token}}

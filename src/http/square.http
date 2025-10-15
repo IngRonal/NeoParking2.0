@@ -1,0 +1,81 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todas las plazas libres
+GET {{baseUrl}}/api/squares/public
+
+### Obtener una plaza por ID
+GET {{baseUrl}}/api/squares/public/1
+
+### Crear una nueva plaza
+POST {{baseUrl}}/api/squares/public
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Unicenter",
+  "number": 1,
+  "plaza_type": "compacta",
+  "status": "libre"
+}
+
+### Actualizar una plaza
+PATCH {{baseUrl}}/api/squares/public/1
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Central",
+  "number": 1,
+  "plaza_type": "grande",
+  "status": "libre"
+}
+
+### Eliminar una plaza físicamente
+DELETE {{baseUrl}}/api/squares/public/1
+
+### Eliminar una plaza lógicamente
+DELETE {{baseUrl}}/api/squares/public/1/logic
+
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todas las plazas libres
+GET {{baseUrl}}/api/squares
+Authorization: Bearer {{token}}
+
+### Obtener una plaza por ID
+GET {{baseUrl}}/api/squares/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva plaza
+POST {{baseUrl}}/api/squares
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Central",
+  "number": 1,
+  "plaza_type": "compacta",
+  "status": "libre"
+}
+
+### Actualizar una plaza
+PATCH {{baseUrl}}/api/squares/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "parking_lot_name": "Parqueadero Central",
+  "number": 1,
+  "plaza_type": "grande",
+  "status": "libre"
+}
+
+### Eliminar una plaza físicamente
+DELETE {{baseUrl}}/api/squares/1
+Authorization: Bearer {{token}}
+
+### Eliminar una plaza lógicamente
+DELETE {{baseUrl}}/api/squares/1/logic
+Authorization: Bearer {{token}}
