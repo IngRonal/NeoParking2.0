@@ -1,0 +1,169 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">
+      Editar Incidente
+    </h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Tipo de incidente -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de incidente *</label>
+          <p-select
+            formControlName="incident_type"
+            [options]="incidentTypeOptions"
+            placeholder="Seleccione"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('incident_type')">
+            {{ getFieldError('incident_type') }}
+          </small>
+        </div>
+
+        <!-- Tipo de ticket -->
+        <div class="flex flex-col" *ngIf="form.get('incident_type')?.value === 'ticket'">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de ticket *</label>
+          <p-select
+            formControlName="ticket_type"
+            [options]="ticketTypeOptions"
+            placeholder="Seleccione"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- ID relacionado -->
+        <div class="flex flex-col" *ngIf="form.get('incident_type')?.value === 'ticket'">
+          <label class="block mb-2 font-semibold text-gray-700">ID del ticket *</label>
+          <input
+            pInputText
+            formControlName="ticket_id"
+            class="w-full"
+          />
+        </div>
+
+        <div class="flex flex-col" *ngIf="form.get('incident_type')?.value === 'payment'">
+          <label class="block mb-2 font-semibold text-gray-700">ID del pago *</label>
+          <input
+            pInputText
+            formControlName="payment_id"
+            class="w-full"
+          />
+        </div>
+
+        <div class="flex flex-col" *ngIf="form.get('incident_type')?.value === 'subscription'">
+          <label class="block mb-2 font-semibold text-gray-700">ID de suscripción *</label>
+          <input
+            pInputText
+            formControlName="subscription_id"
+            class="w-full"
+          />
+        </div>
+
+        <div class="flex flex-col" *ngIf="form.get('incident_type')?.value === 'vehicle'">
+          <label class="block mb-2 font-semibold text-gray-700">ID del vehículo *</label>
+          <input
+            pInputText
+            formControlName="vehicle_id"
+            class="w-full"
+          />
+        </div>
+
+        <div class="flex flex-col" *ngIf="form.get('incident_type')?.value === 'client'">
+          <label class="block mb-2 font-semibold text-gray-700">ID del cliente *</label>
+          <input
+            pInputText
+            formControlName="client_id"
+            class="w-full"
+          />
+        </div>
+
+        <!-- Fecha -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha del incidente *</label>
+          <input
+            pInputText
+            type="date"
+            formControlName="incident_date"
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('incident_date')">
+            {{ getFieldError('incident_date') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- Descripción -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="block mb-2 font-semibold text-gray-700">Descripción *</label>
+          <textarea
+            pInputText
+            rows="4"
+            formControlName="description"
+            class="w-full"
+          ></textarea>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('description')">
+            {{ getFieldError('description') }}
+          </small>
+        </div>
+
+        <!-- Comentarios de resolución -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="block mb-2 font-semibold text-gray-700">Comentarios de resolución</label>
+          <textarea
+            pInputText
+            rows="3"
+            formControlName="resolution_comments"
+            class="w-full"
+          ></textarea>
+        </div>
+
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Actualizar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+
+        </div>
+      </div>
+    </form>
+
+    <!-- Loader -->
+    <div class="flex justify-center" *ngIf="loading">
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+  </div>
+</div>
+
+<p-toast></p-toast>

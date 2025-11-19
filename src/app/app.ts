@@ -1,12 +1,21 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { AuthService } from './services/auth';
+import { Header } from './components/layout/header/header';
+import { Aside } from './components/layout/aside/aside';
+import { Footer } from './components/layout/footer/footer';
+  
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet,CommonModule, Header, Aside, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('frontend');
+  protected readonly title = signal('appfront');
+
+  constructor(public authService: AuthService) {}
 }

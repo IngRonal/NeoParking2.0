@@ -1,0 +1,186 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-2xl shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">
+      Actualizar Ticket de Suscripción
+    </h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Cliente -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Cliente *</label>
+          <p-select
+            formControlName="client_name"
+            [options]="clientOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona un cliente"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="form.get('client_name')?.touched && form.get('client_name')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Vehículo -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Vehículo *</label>
+          <p-select
+            formControlName="vehicle_plate"
+            [options]="vehicleOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona un vehículo"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="form.get('vehicle_plate')?.touched && form.get('vehicle_plate')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Tipo de vehículo -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Vehículo *</label>
+          <input
+            pInputText
+            formControlName="vehicle_type"
+            class="w-full"
+            readonly
+          />
+        </div>
+
+        <!-- Parqueadero -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Parqueadero *</label>
+          <p-select
+            formControlName="parking_lot_name"
+            [options]="parkingLotOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona un parqueadero"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="form.get('parking_lot_name')?.touched && form.get('parking_lot_name')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Plaza -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Plaza *</label>
+          <p-select
+            formControlName="plaza_number"
+            [options]="plazaOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona una plaza"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="form.get('plaza_number')?.touched && form.get('plaza_number')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Plaza asignada -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Plaza Asignada *</label>
+          <input
+            pInputText
+            formControlName="assigned_plaza"
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="form.get('assigned_plaza')?.touched && form.get('assigned_plaza')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+       <!-- Suscripción -->
+<div class="flex flex-col">
+  <label class="block mb-2 font-semibold text-gray-700">ID de Suscripción *</label>
+  <input
+    pInputText
+    type="number"
+    formControlName="subscription_id"
+    placeholder="Escribe el ID de la suscripción"
+    class="w-full"
+  />
+  <small class="text-red-500 mt-1" *ngIf="form.get('subscription_id')?.touched && form.get('subscription_id')?.invalid">
+    Este campo es obligatorio
+  </small>
+</div>
+
+
+        <!-- Fecha de entrada -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha de Entrada *</label>
+          <input
+            type="date"
+            pInputText
+            formControlName="entry_date"
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="form.get('entry_date')?.touched && form.get('entry_date')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Hora de entrada -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Hora de Entrada *</label>
+          <input
+            type="time"
+            pInputText
+            formControlName="entry_time"
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="form.get('entry_time')?.touched && form.get('entry_time')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-xl p-4 flex gap-4 items-center">
+         <button
+  pButton
+  type="submit"
+  class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+  label="Guardar"
+  icon="pi pi-save"
+  [loading]="loading"
+  [disabled]="loading"
+></button>
+
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

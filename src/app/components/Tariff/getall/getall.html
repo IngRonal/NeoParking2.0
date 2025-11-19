@@ -1,0 +1,70 @@
+<div class="card p-8">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold">Gestión de Tarifas</h2>
+        <button
+            pButton
+            type="button"
+            class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+            icon="pi pi-plus"
+            label="Nueva Tarifa"
+            [routerLink]="['/tariff/new']"
+        >
+        </button>
+    </div>
+
+    <p-table 
+        [value]="tariffs" 
+        [loading]="loading"
+        stripedRows 
+        [tableStyle]="{'min-width': '60rem'}"
+        [paginator]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    >
+        <ng-template #header>
+            <tr>
+                <th class="text-left">ID</th>
+                <th class="text-left">Parking Lot</th>
+                <th class="text-left">Hora Inicio</th>
+                <th class="text-left">Hora Fin</th>
+                <th class="text-left">Tipo</th>
+                <th class="text-left">Monto</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-tariff>
+            <tr>
+                <td>{{tariff.id}}</td>
+                <td>{{tariff.parking_lot_name}}</td>
+                <td>{{tariff.time_slot_start}}</td>
+                <td>{{tariff.time_slot_end}}</td>
+                <td>{{tariff.tariff_type | titlecase}}</td>
+                <td>{{tariff.amount | currency:'COP'}}</td>
+                <td class="text-center">
+                    <div class="flex justify-center gap-2">
+                        <button
+                            pButton
+                            type="button"
+                            icon="pi pi-pencil"
+                            class="p-button-rounded p-button-text p-button-warning"
+                            [routerLink]="['/tariff/edit', tariff.id]"
+                            pTooltip="Editar"
+                        ></button>
+                        <button
+                            pButton
+                            type="button"
+                            icon="pi pi-trash"
+                            class="p-button-rounded p-button-text p-button-danger"
+                            (click)="deleteTariff(tariff)"
+                            pTooltip="Eliminar"
+                        ></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

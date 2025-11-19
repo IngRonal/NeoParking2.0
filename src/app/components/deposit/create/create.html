@@ -1,0 +1,111 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-2xl shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">
+      Crear Nuevo Abono
+    </h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Subscription ID -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">ID de Suscripción *</label>
+          <input
+            pInputText
+            formControlName="subscription_id"
+            type="number"
+            class="w-full"
+            [class.ng-invalid]="form.get('subscription_id')?.invalid && form.get('subscription_id')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('subscription_id')">
+            {{ getFieldError('subscription_id') }}
+          </small>
+        </div>
+
+        <!-- Monto Pagado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Monto Pagado *</label>
+          <input
+            pInputText
+            formControlName="amount_paid"
+            type="number"
+            class="w-full"
+            [class.ng-invalid]="form.get('amount_paid')?.invalid && form.get('amount_paid')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('amount_paid')">
+            {{ getFieldError('amount_paid') }}
+          </small>
+        </div>
+
+        <!-- Método de Pago -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Método de Pago *</label>
+          <p-select
+            formControlName="payment_method"
+            [options]="paymentMethodOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar método de pago"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- Fecha de Pago -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha de Pago *</label>
+          <input
+            pInputText
+            type="date"
+            formControlName="payment_date"
+            class="w-full"
+            [class.ng-invalid]="form.get('payment_date')?.invalid && form.get('payment_date')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('payment_date')">
+            {{ getFieldError('payment_date') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-xl p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

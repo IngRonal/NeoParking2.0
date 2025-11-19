@@ -1,0 +1,181 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Crear Nueva Liquidación</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- TIPO DE TICKET -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Ticket *</label>
+          <p-select
+            formControlName="ticket_type"
+            [options]="ticketTypeOptions"
+            placeholder="Seleccionar tipo"
+            class="w-full"
+            (onChange)="onTicketTypeChange($event.value)"
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('ticket_type')">
+            {{ getFieldError('ticket_type') }}
+          </small>
+        </div>
+
+        <!-- TICKET SUBSCRIPTION -->
+        <div class="flex flex-col" *ngIf="form.value.ticket_type === 'subscription'">
+          <label class="block mb-2 font-semibold text-gray-700">ID Ticket Suscripción *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="ticket_id_subscription"
+            class="w-full"
+            placeholder="Ej: 12"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('ticket_id_subscription')">
+            {{ getFieldError('ticket_id_subscription') }}
+          </small>
+        </div>
+
+        <!-- TICKET INDIVIDUAL -->
+        <div class="flex flex-col" *ngIf="form.value.ticket_type === 'individual'">
+          <label class="block mb-2 font-semibold text-gray-700">ID Ticket Individual *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="ticket_id_individual"
+            class="w-full"
+            placeholder="Ej: 34"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('ticket_id_individual')">
+            {{ getFieldError('ticket_id_individual') }}
+          </small>
+        </div>
+
+        <!-- EXIT DATE -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha de Salida *</label>
+          <input
+            pInputText
+            type="date"
+            formControlName="exit_date"
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('exit_date')">
+            {{ getFieldError('exit_date') }}
+          </small>
+        </div>
+
+        <!-- EXIT TIME -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Hora de Salida *</label>
+          <input
+            pInputText
+            type="time"
+            formControlName="exit_time"
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('exit_time')">
+            {{ getFieldError('exit_time') }}
+          </small>
+        </div>
+
+        <!-- TOTAL TO PAY -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Total a Pagar *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="total_to_pay"
+            class="w-full"
+          />
+        </div>
+
+        <!-- TARIFF APPLIED -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tarifa Aplicada *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="tariff_applied"
+            class="w-full"
+          />
+        </div>
+
+        <!-- EXCESS AMOUNT -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Monto Excedente *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="excess_amount"
+            class="w-full"
+          />
+        </div>
+
+        <!-- AMOUNT PAID -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Monto Pagado *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="amount_paid"
+            class="w-full"
+          />
+        </div>
+
+        <!-- PAYMENT STATUS -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado del Pago *</label>
+          <p-select
+            formControlName="payment_status"
+            [options]="paymentStatusOptions"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Método de Pago *</label>
+          <p-select
+            formControlName="payment_method"
+            [options]="paymentMethodOptions"
+            placeholder="Seleccionar método"
+            class="w-full"
+          ></p-select>
+        </div>
+      </div>
+
+      <!-- BOTONES -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

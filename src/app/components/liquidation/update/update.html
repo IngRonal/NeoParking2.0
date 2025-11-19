@@ -1,0 +1,74 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Actualizar Liquidación</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- TIPO DE TICKET -->
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Tipo de Ticket *</label>
+          <p-select formControlName="ticket_type" [options]="ticketTypeOptions" placeholder="Seleccionar tipo"></p-select>
+        </div>
+
+        <!-- ID TICKET -->
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">ID del Ticket *</label>
+          <input pInputText type="number" formControlName="ticket_id" class="w-full" />
+        </div>
+
+        <!-- EXIT DATE -->
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Fecha de Salida *</label>
+          <input pInputText type="date" formControlName="exit_date" class="w-full" />
+        </div>
+
+        <!-- EXIT TIME -->
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Hora de Salida *</label>
+          <input pInputText type="time" formControlName="exit_time" class="w-full" />
+        </div>
+
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Total a Pagar *</label>
+          <input pInputText type="number" formControlName="total_to_pay" />
+        </div>
+
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Tarifa Aplicada *</label>
+          <input pInputText type="number" formControlName="tariff_applied" />
+        </div>
+
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Monto Excedente *</label>
+          <input pInputText type="number" formControlName="excess_amount" />
+        </div>
+
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Monto Pagado *</label>
+          <input pInputText type="number" formControlName="amount_paid" />
+        </div>
+
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Estado del Pago *</label>
+          <p-select formControlName="payment_status" [options]="paymentStatusOptions"></p-select>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Método de Pago *</label>
+          <p-select formControlName="payment_method" [options]="paymentMethodOptions"></p-select>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 p-4 flex gap-4 items-center rounded-lg">
+          <button pButton type="submit" label="Actualizar" icon="pi pi-save" class="bg-blue-500 text-white"></button>
+          <button pButton type="button" label="Cancelar" icon="pi pi-times" (click)="cancelar()"></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

@@ -1,0 +1,79 @@
+<div class="max-w-4xl mx-auto p-6">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">
+            Crear Nuevo Vehículo
+        </h2>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Placa -->
+                <div class="flex flex-col">
+                    <label class="block mb-2 font-semibold text-gray-700">Placa *</label>
+                    <input pInputText formControlName="plate" placeholder="ABC123" class="w-full"
+                        [class.ng-invalid]="form.get('plate')?.invalid && form.get('plate')?.touched" />
+                    <small class="text-red-500 mt-1" *ngIf="getFieldError('plate')">
+                        {{ getFieldError('plate') }}
+                    </small>
+                </div>
+
+                <!-- Modelo -->
+                <div class="flex flex-col">
+                    <label class="block mb-2 font-semibold text-gray-700">Modelo *</label>
+                    <input pInputText formControlName="model" placeholder="2024" class="w-full"
+                        [class.ng-invalid]="form.get('model')?.invalid && form.get('model')?.touched" />
+                    <small class="text-red-500 mt-1" *ngIf="getFieldError('model')">
+                        {{ getFieldError('model') }}
+                    </small>
+                </div>
+
+                <!-- Marca -->
+                <div class="flex flex-col">
+                    <label class="block mb-2 font-semibold text-gray-700">Marca *</label>
+                    <input pInputText formControlName="brand" placeholder="Toyota" class="w-full"
+                        [class.ng-invalid]="form.get('brand')?.invalid && form.get('brand')?.touched" />
+                    <small class="text-red-500 mt-1" *ngIf="getFieldError('brand')">
+                        {{ getFieldError('brand') }}
+                    </small>
+                </div>
+
+                <!-- Tipo de Vehículo -->
+                <div class="flex flex-col">
+                    <label class="block mb-2 font-semibold text-gray-700">Tipo de Vehículo *</label>
+                    <p-select formControlName="vehicle_type" [options]="vehicleTypeOptions" optionLabel="label"
+                        optionValue="value" placeholder="Seleccionar tipo de vehículo" class="w-full"></p-select>
+                </div>
+
+                <!-- Cliente -->
+                <div class="flex flex-col">
+                    <label class="block mb-2 font-semibold text-gray-700">Cliente *</label>
+                    <p-select formControlName="client_name" [options]="clients" optionLabel="label" optionValue="value"
+                        placeholder="Seleccionar cliente" class="w-full"></p-select>
+                    <small class="text-red-500 mt-1" *ngIf="getFieldError('client_name')">
+                        {{ getFieldError('client_name') }}
+                    </small>
+                </div>
+
+                <!-- Estado -->
+                <div class="flex flex-col">
+                    <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+                    <p-select formControlName="status" [options]="statusOptions" optionLabel="label" optionValue="value"
+                        placeholder="Seleccionar estado" class="w-full"></p-select>
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="flex justify-center mt-8">
+                <div class="bg-gray-50 rounded-xl p-4 flex gap-4 items-center">
+                    <button pButton type="submit" class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+                        label="Guardar" icon="pi pi-save" [loading]="loading" [disabled]="loading"></button>
+
+                    <button pButton type="button" class="p-button p-button-secondary" label="Cancelar"
+                        icon="pi pi-times" (click)="cancelar()" [disabled]="loading"></button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<p-toast></p-toast>

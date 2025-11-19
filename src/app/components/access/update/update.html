@@ -1,0 +1,100 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Editar Acceso</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Tipo de Ticket -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Ticket *</label>
+          <p-select
+            formControlName="ticket_type"
+            [options]="ticketTypeOptions"
+            placeholder="Seleccionar tipo"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('ticket_type')">
+            {{ getFieldError('ticket_type') }}
+          </small>
+        </div>
+
+        <!-- ID del Ticket -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">ID del Ticket *</label>
+          <input 
+            pInputText
+            type="number"
+            formControlName="ticket_id"
+            class="w-full"
+            [class.ng-invalid]="form.get('ticket_id')?.invalid && form.get('ticket_id')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('ticket_id')">
+            {{ getFieldError('ticket_id') }}
+          </small>
+        </div>
+
+        <!-- Tipo de Acceso -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Acceso *</label>
+          <p-select
+            formControlName="access_type"
+            [options]="accessTypeOptions"
+            placeholder="Seleccionar acceso"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('access_type')">
+            {{ getFieldError('access_type') }}
+          </small>
+        </div>
+
+        <!-- Fecha y Hora -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha y Hora *</label>
+          <input
+            pInputText
+            type="datetime-local"
+            formControlName="date_time"
+            class="w-full"
+            [class.ng-invalid]="form.get('date_time')?.invalid && form.get('date_time')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('date_time')">
+            {{ getFieldError('date_time') }}
+          </small>
+        </div>
+
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Actualizar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Spinner de carga -->
+    <div class="flex justify-center" *ngIf="loading">
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+  </div>
+</div>
+
+<p-toast></p-toast>

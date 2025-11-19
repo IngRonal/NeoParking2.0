@@ -1,0 +1,152 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-2xl shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">
+      Crear Nueva Suscripción
+    </h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cliente -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Cliente *</label>
+          <p-select
+            formControlName="client_name"
+            [options]="clients"
+            optionLabel="name"
+            optionValue="name"
+            placeholder="Selecciona un cliente"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="form.get('client_name')?.touched && form.get('client_name')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Tipo de suscripción -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de suscripción *</label>
+          <p-select
+            formControlName="subscription_type"
+            [options]="subscriptionTypeOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona tipo"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- Fecha inicio -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha de inicio *</label>
+          <p-datepicker
+            formControlName="start_date"
+            placeholder="Selecciona fecha de inicio"
+            showIcon="true"
+            class="w-full"
+          ></p-datepicker>
+          <small class="text-red-500 mt-1" *ngIf="form.get('start_date')?.touched && form.get('start_date')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Fecha fin -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha de fin *</label>
+          <p-datepicker
+            formControlName="end_date"
+            placeholder="Selecciona fecha de fin"
+            showIcon="true"
+            class="w-full"
+          ></p-datepicker>
+          <small class="text-red-500 mt-1" *ngIf="form.get('end_date')?.touched && form.get('end_date')?.invalid">
+            Este campo es obligatorio
+          </small>
+        </div>
+
+        <!-- Monto -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Monto *</label>
+          <p-inputNumber
+            formControlName="amount"
+            mode="currency"
+            currency="USD"
+            locale="es-CO"
+            inputClass="w-full"
+          ></p-inputNumber>
+          <small class="text-red-500 mt-1" *ngIf="form.get('amount')?.touched && form.get('amount')?.invalid">
+            Ingresa un monto válido
+          </small>
+        </div>
+
+        <!-- Límite de acceso -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Límite de acceso *</label>
+          <p-inputNumber
+            formControlName="access_limit"
+            [min]="1"
+            inputClass="w-full"
+          ></p-inputNumber>
+          <small class="text-red-500 mt-1" *ngIf="form.get('access_limit')?.touched && form.get('access_limit')?.invalid">
+            Ingresa un número válido
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- Placa del vehículo -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Placa del vehículo *</label>
+          <p-autoComplete
+            formControlName="vehicle_plate"
+            [suggestions]="filteredPlates"
+            (completeMethod)="filterPlates($event)"
+            placeholder="Escribe o selecciona una placa"
+            [forceSelection]="true"
+            class="w-full"
+          ></p-autoComplete>
+          <small class="text-red-500 mt-1" *ngIf="form.get('vehicle_plate')?.touched && form.get('vehicle_plate')?.invalid">
+            Debes seleccionar una placa
+          </small>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-xl p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

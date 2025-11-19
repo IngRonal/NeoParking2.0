@@ -1,0 +1,111 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Crear Nueva Tarifa</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Parking Lot -->
+      <div class="flex flex-col">
+  <label class="block mb-2 font-semibold text-gray-700">Parking Lot *</label>
+  <p-select
+    formControlName="parking_lot_name"
+    [options]="parkingLotOptions"
+    placeholder="Seleccione un parking lot"
+    class="w-full"
+  ></p-select>
+  <small class="text-red-500 mt-1" *ngIf="getFieldError('parking_lot_name')">
+    {{ getFieldError('parking_lot_name') }}
+  </small>
+</div>
+
+
+        <!-- Time Slot Start -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Hora Inicio *</label>
+          <input 
+            pInputText 
+            type="time"
+            formControlName="time_slot_start" 
+            class="w-full"
+            [class.ng-invalid]="form.get('time_slot_start')?.invalid && form.get('time_slot_start')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('time_slot_start')">
+            {{ getFieldError('time_slot_start') }}
+          </small>
+        </div>
+
+        <!-- Time Slot End -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Hora Fin *</label>
+          <input 
+            pInputText 
+            type="time"
+            formControlName="time_slot_end" 
+            class="w-full"
+            [class.ng-invalid]="form.get('time_slot_end')?.invalid && form.get('time_slot_end')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('time_slot_end')">
+            {{ getFieldError('time_slot_end') }}
+          </small>
+        </div>
+
+        <!-- Tariff Type -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Tarifa *</label>
+          <p-select
+            formControlName="tariff_type"
+            [options]="tariffTypeOptions"
+            placeholder="Seleccionar tipo"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('tariff_type')">
+            {{ getFieldError('tariff_type') }}
+          </small>
+        </div>
+
+        <!-- Amount -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Monto *</label>
+          <input 
+            pInputText 
+            type="number"
+            formControlName="amount" 
+            class="w-full"
+            [class.ng-invalid]="form.get('amount')?.invalid && form.get('amount')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('amount')">
+            {{ getFieldError('amount') }}
+          </small>
+        </div>
+
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

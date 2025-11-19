@@ -1,0 +1,139 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Editar Suscripción</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cliente -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Cliente *</label>
+          <p-autoComplete
+            formControlName="client_name"
+            [suggestions]="clientNames"
+            [dropdown]="true"
+            placeholder="Seleccione cliente"
+            class="w-full"
+          ></p-autoComplete>
+          <small class="text-red-500 mt-1" *ngIf="form.get('client_name')?.invalid && form.get('client_name')?.touched">
+            Cliente es requerido
+          </small>
+        </div>
+
+        <!-- Tipo de suscripción -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Suscripción *</label>
+          <p-select
+            formControlName="subscription_type"
+            [options]="subscriptionTypeOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar tipo"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- Fecha inicio -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha Inicio *</label>
+          <p-calendar
+            formControlName="start_date"
+            dateFormat="yy-mm-dd"
+            showIcon="true"
+            class="w-full"
+          ></p-calendar>
+        </div>
+
+        <!-- Fecha fin -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha Fin *</label>
+          <p-calendar
+            formControlName="end_date"
+            dateFormat="yy-mm-dd"
+            showIcon="true"
+            class="w-full"
+          ></p-calendar>
+        </div>
+
+        <!-- Monto -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Monto *</label>
+          <p-inputNumber
+            formControlName="amount"
+            mode="decimal"
+            minFractionDigits="0"
+            class="w-full"
+          ></p-inputNumber>
+        </div>
+
+        <!-- Límite de accesos -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Límite de Accesos *</label>
+          <p-inputNumber
+            formControlName="access_limit"
+            mode="decimal"
+            minFractionDigits="0"
+            class="w-full"
+          ></p-inputNumber>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- Placa del vehículo -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Placa Vehículo *</label>
+          <p-autoComplete
+            formControlName="vehicle_plate"
+            [suggestions]="filteredPlates"
+            (completeMethod)="filterPlates($event)"
+            placeholder="Seleccione placa"
+            class="w-full"
+          ></p-autoComplete>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Actualizar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Loader -->
+    <div class="flex justify-center" *ngIf="loading">
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notifications -->
+<p-toast></p-toast>

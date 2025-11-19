@@ -1,0 +1,133 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Crear Incidente</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Tipo de incidente -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Incidente *</label>
+          <p-select
+            formControlName="incident_type"
+            [options]="incidentTypeOptions"
+            placeholder="Seleccione tipo"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('incident_type')">
+            {{ getFieldError('incident_type') }}
+          </small>
+        </div>
+
+        <!-- Tipo de ticket (solo si es incidente de ticket) -->
+        <div class="flex flex-col" *ngIf="form.get('incident_type')?.value === 'ticket'">
+          <label class="block mb-2 font-semibold text-gray-700">Tipo de Ticket *</label>
+          <p-select
+            formControlName="ticket_type"
+            [options]="ticketTypeOptions"
+            placeholder="Seleccione tipo de ticket"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('ticket_type')">
+            {{ getFieldError('ticket_type') }}
+          </small>
+        </div>
+
+        <!-- ID relacionado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">
+            ID Relacionado *
+          </label>
+          <input 
+            pInputText
+            formControlName="ticket_id"
+            placeholder="ID según tipo"
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('ticket_id')">
+            {{ getFieldError('ticket_id') }}
+          </small>
+        </div>
+
+        <!-- Fecha del incidente -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha del incidente *</label>
+          <input 
+            pInputText 
+            type="date"
+            formControlName="incident_date" 
+            class="w-full"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('incident_date')">
+            {{ getFieldError('incident_date') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            placeholder="Seleccione estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+      </div>
+
+      <!-- Descripción -->
+      <div class="flex flex-col mt-6">
+        <label class="block mb-2 font-semibold text-gray-700">Descripción *</label>
+        <textarea
+          pInputTextarea
+          rows="4"
+          formControlName="description"
+          class="w-full"
+        ></textarea>
+        <small class="text-red-500 mt-1" *ngIf="getFieldError('description')">
+          {{ getFieldError('description') }}
+        </small>
+      </div>
+
+      <!-- Comentarios de resolución -->
+      <div class="flex flex-col mt-6">
+        <label class="block mb-2 font-semibold text-gray-700">Comentarios de resolución</label>
+        <textarea
+          pInputTextarea
+          rows="3"
+          formControlName="resolution_comments"
+          class="w-full"
+        ></textarea>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

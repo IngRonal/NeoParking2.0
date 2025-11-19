@@ -1,0 +1,91 @@
+<div class="card p-8">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold">Gestión de Pagos</h2>
+
+        <button
+            pButton
+            type="button"
+            class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+            icon="pi pi-plus"
+            label="Nuevo Pago"
+            [routerLink]="['/payments/new']"
+        >
+        </button>
+    </div>
+
+    <p-table
+        [value]="payments"
+        [loading]="loading"
+        stripedRows
+        [tableStyle]="{ 'min-width': '60rem' }"
+        [paginator]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    >
+
+        <!-- HEADER -->
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="text-left">ID</th>
+                <th class="text-left">Suscripción</th>
+                <th class="text-left">Monto Pagado</th>
+                <th class="text-left">Método</th>
+                <th class="text-left">Fecha</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </ng-template>
+
+        <!-- BODY -->
+        <ng-template pTemplate="body" let-payment>
+            <tr>
+                <td>{{ payment.id }}</td>
+                <td>{{ payment.subscription_id }}</td>
+
+                <td>{{ payment.amount_paid | currency:'USD':'symbol':'1.0-2' }}</td>
+
+                <td>
+                    <span class="px-2 py-1 rounded text-xs font-semibold"
+                        [class]="
+                            payment.payment_method === 'efectivo'
+                                ? 'bg-green-100 text-green-800'
+                                : payment.payment_method === 'tarjeta'
+                                    ? 'bg-blue-100 text-blue-800'
+                                    : 'bg-purple-100 text-purple-800'
+                        ">
+                        {{ payment.payment_method }}
+                    </span>
+                </td>
+
+                <td>{{ payment.payment_date | date: 'short' }}</td>
+
+                <td class="text-center">
+                    <div class="flex justify-center gap-2">
+
+                        <button
+                            pButton
+                            type="button"
+                            icon="pi pi-pencil"
+                            class="p-button-rounded p-button-text p-button-warning"
+                            [routerLink]="['/payments/edit', payment.id]"
+                            pTooltip="Editar"
+                        ></button>
+
+                        <button
+                            pButton
+                            type="button"
+                            icon="pi pi-trash"
+                            class="p-button-rounded p-button-text p-button-danger"
+                            (click)="deletePayment(payment)"
+                            pTooltip="Eliminar"
+                        ></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+
+    </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

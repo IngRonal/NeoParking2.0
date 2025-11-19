@@ -1,0 +1,96 @@
+<div class="card p-8">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold">Gestión de Liquidaciones</h2>
+
+        <button
+            pButton
+            type="button"
+            class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+            icon="pi pi-plus"
+            label="Nueva Liquidación"
+            [routerLink]="['/liquidation/new']"
+        >
+        </button>
+    </div>
+
+    <p-table 
+        [value]="liquidations" 
+        [loading]="loading"
+        stripedRows 
+        [tableStyle]="{'min-width': '60rem'}"
+        [paginator]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    >
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="text-left">ID</th>
+                <th class="text-left">Tipo Ticket</th>
+                <th class="text-left">Fecha Salida</th>
+                <th class="text-left">Hora Salida</th>
+                <th class="text-left">Total a Pagar</th>
+                <th class="text-left">Pagado</th>
+                <th class="text-left">Estado Pago</th>
+                <th class="text-left">Método Pago</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item>
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.ticket_type }}</td>
+                <td>{{ item.exit_date | date:'yyyy-MM-dd' }}</td>
+                <td>{{ item.exit_time }}</td>
+                <td>\${{ item.total_to_pay }}</td>
+                <td>\${{ item.amount_paid }}</td>
+
+                <!-- Estado Pago -->
+                <td>
+                    <span 
+                        class="px-2 py-1 rounded text-xs font-semibold"
+                        [class]="item.payment_status === 'pago' 
+                                ? 'bg-green-100 text-green-800' 
+                                : 'bg-red-100 text-red-800'"
+                    >
+                        {{ item.payment_status | titlecase }}
+                    </span>
+                </td>
+
+                <!-- Método pago -->
+                <td>
+                    <span class="px-2 py-1 rounded text-xs font-semibold bg-blue-100 text-blue-800">
+                        {{ item.payment_method | titlecase }}
+                    </span>
+                </td>
+
+                <!-- Acciones -->
+                <td class="text-center">
+                    <div class="flex justify-center gap-2">
+                        <button
+                            pButton
+                            type="button"
+                            icon="pi pi-pencil"
+                            class="p-button-rounded p-button-text p-button-warning"
+                            [routerLink]="['/liquidation/edit', item.id]"
+                            pTooltip="Editar"
+                        ></button>
+
+                        <button
+                            pButton
+                            type="button"
+                            icon="pi pi-trash"
+                            class="p-button-rounded p-button-text p-button-danger"
+                            (click)="deleteLiquidation(item)"
+                            pTooltip="Eliminar"
+                        ></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

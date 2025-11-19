@@ -1,0 +1,109 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-2xl shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">
+      Crear Nuevo Parking
+    </h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Nombre -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Nombre *</label>
+          <input
+            pInputText
+            formControlName="name"
+            class="w-full"
+            [class.ng-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('name')">
+            {{ getFieldError('name') }}
+          </small>
+        </div>
+
+        <!-- Ubicación -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Ubicación *</label>
+          <input
+            pInputText
+            formControlName="location"
+            class="w-full"
+            [class.ng-invalid]="form.get('location')?.invalid && form.get('location')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('location')">
+            {{ getFieldError('location') }}
+          </small>
+        </div>
+
+        <!-- Capacidad Total -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Capacidad Total *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="total_capacity"
+            class="w-full"
+            [class.ng-invalid]="form.get('total_capacity')?.invalid && form.get('total_capacity')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('total_capacity')">
+            {{ getFieldError('total_capacity') }}
+          </small>
+        </div>
+
+        <!-- Capacidad Disponible -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Capacidad Disponible *</label>
+          <input
+            pInputText
+            type="number"
+            formControlName="available_capacity"
+            class="w-full"
+            [class.ng-invalid]="form.get('available_capacity')?.invalid && form.get('available_capacity')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('available_capacity')">
+            {{ getFieldError('available_capacity') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-xl p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>
