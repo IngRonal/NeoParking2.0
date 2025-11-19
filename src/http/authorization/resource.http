@@ -16,8 +16,8 @@ POST {{baseUrl}}/api/resources/public
 Content-Type: application/json
 
 {
-  "path": "/api/parking-lots",
-  "method": "POST",
+  "path": "/api/incidents/:id/logic",
+  "method": "DELETE",
   "is_active": "ACTIVE"
 }
 
@@ -26,7 +26,7 @@ PATCH {{baseUrl}}/api/resources/1
 Content-Type: application/json
 
 {
-  "path": "/api/clients/:id",
+  "path": "/api/abonos",
   "method": "GET",
   "is_active": "ACTIVE"
 }

@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTMwNDUzLCJleHAiOjE3NjI5MzEwNTN9.DpYGlnpSyrejwP4NtnTptdpYnhmkK_FKr8o_AhBPr30
 
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
@@ -14,14 +14,14 @@ POST {{baseUrl}}/api/subscriptions/public
 Content-Type: application/json
 
 {
-  "client_name": "Beatriz Gomez",
+  "client_name": "Beatriz Barraza",
   "subscription_type": "Mensual",
   "start_date": "2025-10-14",
   "end_date": "2025-11-14",
   "amount": 150000,
   "access_limit": 15,
   "status": "activo",
-  "vehicle_plates": ["ABC129"]
+  "vehicle_plates": ["ABC189"]
 }
 
 ### Actualizar una suscripción

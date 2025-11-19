@@ -1,11 +1,11 @@
 import { DataTypes, Model } from "sequelize";
 import { sequelize } from "../database/db";
 import { Vehicle } from "./Vehicle";
-import e from "express";
+import { Subscription } from "./Subscription";
 
 export class SubscriptionVehicle extends Model {
-  public subscription_id!: number;  // Foreign key to Subscription
-  public vehicle_plate!: string;    // Foreign key to Vehicle
+  public subscription_id!: number;
+  public vehicle_plate!: string;
 }
 
 SubscriptionVehicle.init(
@@ -14,17 +14,21 @@ SubscriptionVehicle.init(
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: 'subscriptions',  // Referring to Subscription
+        model: Subscription,
         key: 'id',
       },
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
     },
     vehicle_plate: {
       type: DataTypes.STRING,
       allowNull: false,
       references: {
-        model:  Vehicle,  // Referring to Vehicle
-        key: 'plate',
+        model: Vehicle,
+        key: 'plate', // referencia correcta al campo STRING
       },
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
     },
   },
   {

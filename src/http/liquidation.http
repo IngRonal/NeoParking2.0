@@ -1,6 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
-
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYzMjIxNTcxLCJleHAiOjE3NjMyMjIxNzF9.6u8N3CCOhIddAwoLyldJDTZWxX4jmOIp2HuP9GyReg4
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
 ### Obtener todas las liquidaciones pendientes
@@ -66,12 +65,12 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "ticket_type": "subscription",
-  "ticket_id": 1,
+ "ticket_type": "individual",
+  "ticket_id": 12,
   "exit_date": "2025-10-12T12:00:00",
   "exit_time": "12:30",
   "total_to_pay": 50000,
-  "tariff_applied": 1,
+  "tariff_applied": 4,
   "excess_amount": 0,
   "amount_paid": 50000,
   "payment_status": "pendiente",
@@ -85,15 +84,15 @@ Content-Type: application/json
 
 {
   "ticket_type": "subscription",
-  "ticket_id": 1,
-  "exit_date": "2025-10-12T13:00:00",
-  "exit_time": "13:30",
-  "total_to_pay": 55000,
-  "tariff_applied": 1,
-  "excess_amount": 5000,
-  "amount_paid": 55000,
+  "ticket_id": 57,
+  "exit_date": "2025-10-12T12:00:00",
+  "exit_time": "12:30",
+  "total_to_pay": 50000,
+  "tariff_applied": 4,
+  "excess_amount": 0,
+  "amount_paid": 50000,
   "payment_status": "pago",
-  "payment_method": "tarjeta"
+  "payment_method": "efectivo"
 }
 
 ### Eliminar una liquidación físicamente

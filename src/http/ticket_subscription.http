@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
 
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTQyMjM4LCJleHAiOjE3NjI5NDI4Mzh9.ARg3FRGm_Z8dwkVZ08ruj932PbiVXK0NBebdr5iIqbs
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
 ### Obtener todos los tickets de suscripción pendientes
@@ -14,13 +14,13 @@ POST {{baseUrl}}/api/tickets/subscription/public
 Content-Type: application/json
 
 {
-  "vehicle_plate": "ABC129",
-  "parking_lot_name": "Parqueadero Unicenter",
+  "vehicle_plate": "ABC189",
+  "parking_lot_name": "Parqueadero Central",
   "plaza_number": 1,
-  "subscription_id":3,
+  "subscription_id":2,
   "entry_date": "2025-10-14",
   "entry_time": "08:30",
-  "client_name": "Beatriz Gomez",
+  "client_name": "Beatriz Barraza",
   "vehicle_type": "carro",
   "assigned_plaza": "Piso 1",
   "status": "pendiente"
@@ -44,7 +44,7 @@ Content-Type: application/json
 }
 
 ### Eliminar un ticket de suscripción físicamente
-DELETE {{baseUrl}}/api/tickets/subscription/public/1
+DELETE {{baseUrl}}/api/tickets/subscription/public/2
 
 ### Marcar un ticket de suscripción como salido (lógicamente)
 DELETE {{baseUrl}}/api/tickets/subscription/public/1/logic
@@ -66,13 +66,13 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "vehicle_plate": "XYZ789",
-  "parking_lot_name": "Parqueadero Central",
-  "plaza_number": 3,
-  "subscription_id": 1,
+  "vehicle_plate": "ABC123",
+  "parking_lot_name": "Plaza Central",
+  "plaza_number": 1,
+  "subscription_id": 6,
   "entry_date": "2025-10-12",
   "entry_time": "08:30",
-  "client_name": "Empresa ABC",
+  "client_name": "Juan Perez Actualizado",
   "vehicle_type": "carro",
   "assigned_plaza": "Piso 1",
   "status": "pendiente"
@@ -84,20 +84,20 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "vehicle_plate": "XYZ789",
-  "parking_lot_name": "Parqueadero Central",
-  "plaza_number": 3,
-  "subscription_id": 1,
+ "vehicle_plate": "ABC123",
+  "parking_lot_name": "Plaza Central",
+  "plaza_number": 1,
+  "subscription_id": 6,
   "entry_date": "2025-10-12",
-  "entry_time": "09:00",
-  "client_name": "Empresa ABC",
+  "entry_time": "08:30",
+  "client_name": "Juan Perez Actualizado",
   "vehicle_type": "carro",
-  "assigned_plaza": "Piso 1",
+  "assigned_plaza": "Piso 5",
   "status": "pendiente"
 }
 
 ### Eliminar un ticket de suscripción físicamente
-DELETE {{baseUrl}}/api/tickets/subscription/1
+DELETE {{baseUrl}}/api/tickets/subscription/2
 Authorization: Bearer {{token}}
 
 ### Marcar un ticket de suscripción como salido (lógicamente)

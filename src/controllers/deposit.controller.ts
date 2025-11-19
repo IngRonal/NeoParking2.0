@@ -5,16 +5,18 @@ import { Subscription } from "../models/Subscription"; // Importing Subscription
 export class AbonoController {
   // Get all payments (abonos) with status "active"
   public async getAllAbonos(req: Request, res: Response) {
-    try {
-      const abonos: AbonoI[] = await Abono.findAll({
-        where: { status: 'active' },
-        include: [Subscription], // Include the related Subscription data
-      });
-      res.status(200).json({ abonos });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching payments (abonos)" });
-    }
+  try {
+    const abonos: AbonoI[] = await Abono.findAll({
+      // Quitar condición de status
+      include: [Subscription], // Include la data de la suscripción relacionada
+    });
+    res.status(200).json({ abonos });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error fetching payments (abonos)" });
   }
+}
+
 
   // Get a payment (abono) by ID
   public async getAbonoById(req: Request, res: Response) {

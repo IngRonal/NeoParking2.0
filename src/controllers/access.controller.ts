@@ -44,64 +44,55 @@ export class AccessController {
 
   // Create a new access record (either entry or exit)
   public async createAccess(req: Request, res: Response) {
-    const { ticket_id, access_type, ticket_type } = req.body;
-    let { date_time } = req.body;  // We expect ticket_type to be provided as either 'subscription' or 'individual'
+  const { ticket_id_individual, ticket_id_subscription, ticket_type } = req.body;
+  let { date_time } = req.body;
 
-    try {
-      // Initialize ticket variable to hold the ticket object
-      let ticket;
-
-      // Check if the ticket exists (either TicketSubscription or TicketIndividual)
-      if (ticket_type === "subscription") {
-        ticket = await TicketSubscription.findByPk(ticket_id);
-      } else if (ticket_type === "individual") {
-        ticket = await TicketIndividual.findByPk(ticket_id);
-      }
-
-      if (!ticket) {
-        return res.status(400).json({ error: "Ticket not found" });
-      }
-
-      // Check if the ticket has an associated liquidation, and if it's paid
-      let liquidation;
-      if (ticket_type === "subscription") {
-        liquidation = await Liquidation.findOne({
-          where: { ticket_id, ticket_type: "subscription" }
-        });
-      } else if (ticket_type === "individual") {
-        liquidation = await Liquidation.findOne({
-          where: { ticket_id, ticket_type: "individual" }
-        });
-      }
-
-      // Declare access_type as 'let' so we can modify it dynamically
-      let newAccessType = access_type;
-
-      // If the ticket has been paid, set the access as "exit", otherwise "entry"
-      if (liquidation && liquidation.payment_status === "pago") {
-        newAccessType = "exit";
-        date_time = liquidation.payment_method === "tarjeta" ? liquidation.update : date_time; // Use the payment timestamp for exit
-      } else {
-        newAccessType = "entry";
-        date_time = ticket?.entry_time || date_time; // Use the entry time of the ticket
-      }
-
-      // Create the access record, assign ticket_id based on the ticket_type
-      const newAccess: any = {
-        access_type: newAccessType,
-        date_time,
-        ticket_type,
-        ticket_id_subscription: ticket_type === "subscription" ? ticket.id : undefined,
-        ticket_id_individual: ticket_type === "individual" ? ticket.id : undefined,
-      };
-
-      // Create the access record
-      const createdAccess = await Access.create(newAccess);
-      res.status(201).json(createdAccess);
-    } catch (error: any) {
-      res.status(400).json({ error: error.message });
+  try {
+    // Obtener ticket
+    let ticket;
+    if (ticket_type === "subscription") {
+      ticket = await TicketSubscription.findByPk(ticket_id_subscription);
+    } else if (ticket_type === "individual") {
+      ticket = await TicketIndividual.findByPk(ticket_id_individual);
     }
+
+    if (!ticket) return res.status(400).json({ error: "Ticket not found" });
+
+    // Obtener liquidación (si existe)
+    let liquidation;
+    if (ticket_type === "subscription") {
+      liquidation = await Liquidation.findOne({ where: { ticket_id_subscription, ticket_type: "subscription" } });
+    } else {
+      liquidation = await Liquidation.findOne({ where: { ticket_id_individual, ticket_type: "individual" } });
+    }
+
+    // Decidir tipo de acceso
+    let newAccessType: "entry" | "exit" = "entry"; // Por defecto, siempre entry
+
+    // Solo marcar exit si está pagado
+    if (liquidation && liquidation.payment_status === "pago") {
+      newAccessType = "exit";
+      date_time = liquidation.payment_method === "tarjeta" ? liquidation.update : date_time;
+    }
+
+    // Crear acceso
+    const newAccess: any = {
+      access_type: newAccessType,
+      date_time,
+      ticket_type,
+      ticket_id_subscription: ticket_type === "subscription" ? ticket.id : undefined,
+      ticket_id_individual: ticket_type === "individual" ? ticket.id : undefined,
+    };
+
+    const createdAccess = await Access.create(newAccess);
+    return res.status(201).json(createdAccess);
+
+  } catch (error: any) {
+    return res.status(400).json({ error: error.message });
   }
+}
+
+
 
   // Update an access record
   public async updateAccess(req: Request, res: Response) {

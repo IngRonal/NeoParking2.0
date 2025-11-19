@@ -7,17 +7,16 @@ import { SubscriptionVehicle } from "../models/SubscriptionVehicle"; // Importin
 
 export class SubscriptionController {
   // Get all subscriptions with status "activo"
-  public async getAllSubscriptions(req: Request, res: Response) {
-    try {
-      const subscriptions: SubscriptionI[] = await Subscription.findAll({
-        where: { status: 'activo' },
-        include: [Client, Vehicle], // Include client and vehicles for each subscription
-      });
-      res.status(200).json({ subscriptions });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching subscriptions" });
-    }
+ public async getAllSubscriptions(req: Request, res: Response) {
+  try {
+    const subscriptions: SubscriptionI[] = await Subscription.findAll({
+      include: [Client, Vehicle], // Incluye clientes y vehículos de cada suscripción
+    });
+    res.status(200).json({ subscriptions });
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching subscriptions" });
   }
+}
 
   // Get a subscription by ID
   public async getSubscriptionById(req: Request, res: Response) {

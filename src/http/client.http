@@ -1,7 +1,7 @@
 @baseUrl = http://localhost:3000
 import dotenv from "dotenv";
 
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDk5MTY4LCJleHAiOjE3NjA0OTk3Njh9.ujxPSAjuLmelM9-ihoYI5JS-TRSYnlTsatvPD0Y5Btg
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTQxNTcxLCJleHAiOjE3NjI5NDIxNzF9.As-HrbK3cho_a--I2PXjg81yYBNIaloEXc0LpN_DedA
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
 ### Obtener todos los clientes
@@ -20,7 +20,7 @@ Content-Type: application/json
   "phone": "3116521578",
   "email": "barraza@gmail.com",
   "password": "12345678",
-  "client_type": "corporate",
+  "client_type": "individual",
   "status": "ACTIVE"
 }
 

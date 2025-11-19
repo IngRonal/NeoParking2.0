@@ -4,18 +4,18 @@ import { Subscription } from "../models/Subscription"; // Importing Subscription
 
 export class PaymentController {
   // Get all payments for a specific subscription
-  public async getAllPayments(req: Request, res: Response) {
-    try {
-      const { subscription_id } = req.params; // Get subscription_id from params
-      const payments: PaymentI[] = await Payment.findAll({
-        where: { subscription_id },
-        include: [Subscription], // Include the related Subscription data
-      });
-      res.status(200).json({ payments });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching payments" });
-    }
+ public async getAllPayments(req: Request, res: Response) {
+  try {
+    const payments: PaymentI[] = await Payment.findAll({
+    });
+
+    res.status(200).json(payments);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error fetching payments" });
   }
+}
+
 
   // Get a payment by ID
   public async getPaymentById(req: Request, res: Response) {

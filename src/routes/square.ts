@@ -31,5 +31,9 @@ export class SquareRoutes {
 
     app.route("/api/squares/:id/logic")
       .delete(authMiddleware, this.squareController.deleteSquareAdv);
+    
+      app.route("/api/squares/by-parking-lot/:parkingLotName")
+   .get(this.squareController.getSquaresByParkingLot);
+
   }
 }

@@ -5,32 +5,33 @@ import { ParkingLot } from "../models/Parking";  // Asegúrate de importar el mo
 export class SquareController {
   // Get all squares with status "libre"
   public async getAllSquares(req: Request, res: Response) {
-    try {
-      const squares: SqueareI[] = await Square.findAll({
-        where: { status: 'libre' },
-      });
-      res.status(200).json({ squares });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching squares" });
-    }
+  try {
+    const squares: SqueareI[] = await Square.findAll();
+    res.status(200).json({ squares });
+  } catch (error: any) {
+    res.status(500).json({ error: "Error fetching squares: " + error.message });
   }
+}
 
-  // Get a square by ID
-  public async getSquareById(req: Request, res: Response) {
-    try {
-      const { id: pk } = req.params;
-      const square = await Square.findOne({
-        where: { id: pk, status: 'libre' },
-      });
-      if (square) {
-        res.status(200).json(square);
-      } else {
-        res.status(404).json({ error: "Square not found or occupied" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching square" });
+
+// Get a square by ID
+public async getSquareById(req: Request, res: Response) {
+  try {
+    const { id: pk } = req.params;
+    const square = await Square.findOne({
+      where: { id: pk }, 
+    });
+
+    if (square) {
+      res.status(200).json(square);
+    } else {
+      res.status(404).json({ error: "Square not found" });
     }
+  } catch (error: any) {
+    res.status(500).json({ error: "Error fetching square: " + error.message });
   }
+}
+
 
   // Create a new square
   public async createSquare(req: Request, res: Response) {
@@ -85,7 +86,7 @@ export class SquareController {
       };
 
       const squareExist = await Square.findOne({
-        where: { id: pk, status: 'libre' },
+        where: { id: pk },
       });
 
       if (squareExist) {
@@ -121,7 +122,7 @@ export class SquareController {
     try {
       const { id: pk } = req.params;
       const squareToUpdate = await Square.findOne({
-        where: { id: pk, status: 'libre' },
+        where: { id: pk },
       });
 
       if (squareToUpdate) {
@@ -134,4 +135,19 @@ export class SquareController {
       res.status(500).json({ error: "Error marking square as occupied" });
     }
   }
+
+  // SquareController.ts
+public async getSquaresByParkingLot(req: Request, res: Response) {
+  const { parkingLotName } = req.params;
+
+  try {
+    const squares: SqueareI[] = await Square.findAll({
+      where: { parking_lot_name: parkingLotName }
+    });
+    res.status(200).json({ squares });
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching squares" });
+  }
+}
+
 }

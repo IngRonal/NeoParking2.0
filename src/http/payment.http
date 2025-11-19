@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYzMzQ1MjcxLCJleHAiOjE3NjMzNDU4NzF9.dASnYJaCPzLdqlGTpCvbM5oDJ4pL0aLVxZHtWD7Ipz0
 
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
@@ -41,7 +41,7 @@ DELETE {{baseUrl}}/api/payments/public/1/logic
 ### ================== RUTAS CON AUTENTICACIÓN ==================
 
 ### Obtener todos los pagos de una suscripción
-GET {{baseUrl}}/api/payments?subscription_id=1
+GET {{baseUrl}}/api/payments
 Authorization: Bearer {{token}}
 
 ### Obtener un pago por ID
@@ -54,7 +54,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "subscription_id": 1,
+  "subscription_id": 7,
   "amount_paid": 50000,
   "payment_method": "efectivo",
   "payment_date": "2025-10-12T12:30:00"

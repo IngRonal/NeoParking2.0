@@ -1,6 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
-
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYzNTEzMDQ1LCJleHAiOjE3NjM1MTM2NDV9.GKKmLFejje5oq-QTqzK0g78U5HuovsT09GqfuhlFNCQ
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
 ### Obtener todos los incidentes
@@ -62,7 +61,7 @@ Content-Type: application/json
 {
   "incident_type": "ticket",
   "ticket_type": "subscription",
-  "ticket_id": 1,
+  "ticket_id": 57,
   "description": "Vehículo con retraso en la salida",
   "incident_date": "2025-10-12T09:00:00",
   "resolution_comments": "Pendiente revisión",
@@ -70,14 +69,14 @@ Content-Type: application/json
 }
 
 ### Actualizar un incidente
-PATCH {{baseUrl}}/api/incidents/1
+PATCH {{baseUrl}}/api/incidents/2
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "incident_type": "ticket",
   "ticket_type": "subscription",
-  "ticket_id": 1,
+  "ticket_id": 57,
   "description": "Vehículo revisado",
   "incident_date": "2025-10-12T10:00:00",
   "resolution_comments": "Resuelto",

@@ -1,7 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDk5MTY4LCJleHAiOjE3NjA0OTk3Njh9.ujxPSAjuLmelM9-ihoYI5JS-TRSYnlTsatvPD0Y5Btg
-
-### ================== RUTAS SIN AUTENTICACIÓN ==================
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTMwNDUzLCJleHAiOjE3NjI5MzEwNTN9.DpYGlnpSyrejwP4NtnTptdpYnhmkK_FKr8o_AhBPr30
 
 ### Obtener todos los vehículos
 GET {{baseUrl}}/api/vehicles/public
@@ -14,11 +12,11 @@ POST {{baseUrl}}/api/vehicles/public
 Content-Type: application/json
 
 {
-  "plate": "ABC129",
+  "plate": "ABC189",
   "model": "Nissan Versa",
   "brand": "Nissan",
   "vehicle_type": "carro",
-  "client_name": "Beatriz Gomez",
+  "client_name": "Beatriz Barraza",
   "status": "ACTIVE"
 }
 
@@ -58,11 +56,11 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "plate": "ABC123",
+  "plate": "ABC128",
   "model": "Nissan Versa",
   "brand": "Nissan",
   "vehicle_type": "carro",
-  "client_name": "Esneider Payarez",
+  "client_name": "Juan Perez Actualizado",
   "status": "ACTIVE"
 }
 
@@ -76,7 +74,7 @@ Content-Type: application/json
   "model": "Nissan Versa Updated",
   "brand": "Nissan",
   "vehicle_type": "motocicleta",
-  "client_name": "Esneider Payarez",
+  "client_name": "Juan Perez Actualizado",
   "status": "ACTIVE"
 }
 

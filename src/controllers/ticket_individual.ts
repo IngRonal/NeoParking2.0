@@ -38,69 +38,64 @@ export class TicketIndividualController {
     }
   }
 
-  // Create a new ticket for an individual vehicle
-  public async createTicket(req: Request, res: Response) {
-    const { vehicle_plate, parking_lot_name, plaza_number, entry_date, entry_time, client_name, vehicle_type, assigned_plaza, status } = req.body;
+ // Create a new ticket for an individual vehicle
+public async createTicket(req: Request, res: Response) {
+  const { vehicle_plate, parking_lot_name, plaza_number, entry_date, entry_time, client_name, vehicle_type, assigned_plaza, status } = req.body;
 
-    try {
-      // Check if the client is of type 'individual'
-      const client = await Client.findOne({
-        where: { name: client_name }
-      });
-
-      if (!client) {
-        return res.status(400).json({ error: "Client not found" });
-      }
-
-      if (client.client_type !== "individual") {
-        return res.status(400).json({ error: "Only 'individual' clients can create individual tickets" });
-      }
-
-      // Check if the vehicle exists
-      const vehicle = await Vehicle.findOne({
-        where: { plate: vehicle_plate }
-      });
-
-      if (!vehicle) {
-        return res.status(400).json({ error: "Vehicle not found" });
-      }
-
-      // Check if the parking lot exists
-      const parkingLot = await ParkingLot.findOne({
-        where: { name: parking_lot_name }
-      });
-
-      if (!parkingLot) {
-        return res.status(400).json({ error: "Parking lot not found" });
-      }
-
-      // Check if the plaza exists
-      const plaza = await Square.findOne({
-        where: { number: plaza_number, parking_lot_name }
-      });
-
-      if (!plaza) {
-        return res.status(400).json({ error: "Plaza not found in the specified parking lot" });
-      }
-
-      let body: TicketIndividualI = {
-        vehicle_plate,
-        parking_lot_name,
-        plaza_number,
-        entry_date,
-        entry_time,
-        client_name,
-        vehicle_type,
-        assigned_plaza,
-        status: status || 'activo',  // default to active if no status is provided
-      };
-
-      const newTicket = await TicketIndividual.create({...body});
-      res.status(201).json(newTicket);
-    } catch (error: any) {
-      res.status(400).json({ error: error.message });
+  try {
+    // Verificar que el cliente exista y sea 'individual'
+    const client = await Client.findOne({ where: { name: client_name } });
+    if (!client) {
+      return res.status(400).json({ error: "Client not found" });
     }
+    if (client.client_type !== "individual") {
+      return res.status(400).json({ error: "Only 'individual' clients can create individual tickets" });
+    }
+
+    // Verificar que el vehículo exista
+    const vehicle = await Vehicle.findOne({ where: { plate: vehicle_plate } });
+    if (!vehicle) {
+      return res.status(400).json({ error: "Vehicle not found" });
+    }
+
+    // Verificar que el parking lot exista
+    const parkingLot = await ParkingLot.findOne({ where: { name: parking_lot_name } });
+    if (!parkingLot) {
+      return res.status(400).json({ error: "Parking lot not found" });
+    }
+
+    // Verificar que la plaza exista dentro del parking
+    const plaza = await Square.findOne({ where: { number: plaza_number, parking_lot_name } });
+    if (!plaza) {
+      return res.status(400).json({ error: "Plaza not found in the specified parking lot" });
+    }
+
+    // Crear ticket sin importar tickets anteriores del vehículo
+    const body: TicketIndividualI = {
+      vehicle_plate,
+      parking_lot_name,
+      plaza_number,
+      entry_date,
+      entry_time,
+      client_name,
+      vehicle_type,
+      assigned_plaza,
+      status: status || 'activo',  // Default activo
+    };
+
+    // Insertar usando FK al vehículo (vehicle.id) si tu modelo lo requiere
+    const newTicket = await TicketIndividual.create({
+      ...body,
+      vehicle_id: vehicle.id // importante si tu FK apunta a vehicle.id
+    });
+
+    res.status(201).json(newTicket);
+
+  } catch (error: any) {
+    res.status(400).json({ error: error.message });
   }
+}
+
 
   // Update a ticket
   public async updateTicket(req: Request, res: Response) {

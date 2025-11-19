@@ -18,22 +18,24 @@ export interface SubscriptionI {
 export class Subscription extends Model {
   public id!: number;
   public client_name!: string;  
-  public subscription_type!: "mensual" | "anual" | "trimestral"; // Changed to English for consistency
+  public subscription_type!: "mensual" | "anual" | "trimestral";
   public start_date!: Date;
   public end_date!: Date;
   public amount!: number;
   public access_limit!: number;
-  public status!: "activo" | "cancelado"; // Changed to English for consistency
+  public status!: "activo" | "cancelado";
 
-  // Define the many-to-many relationship with Vehicle through the SubscriptionVehicle model
   public vehicles!: Vehicle[];
-
-  // Define the one-to-many relationship with Client
   public client!: Client;
 }
 
 Subscription.init(
   {
+    id: {
+      type: DataTypes.INTEGER,
+      autoIncrement: true,
+      primaryKey: true,
+    },
     client_name: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -41,18 +43,19 @@ Subscription.init(
         model: 'clients',
         key: 'name',
       },
+      onUpdate: 'CASCADE',
+      onDelete: 'NO ACTION',
       validate: {
-        // Validation to check if the client is of type 'corporate'
         async isCorporate(value: string) {
           const client = await Client.findOne({ where: { name: value } });
           if (client && client.client_type !== "corporate") {
-            throw new Error("Only corporate clients can have subscriptions.");
+            throw new Error("Solo los clientes corporativos pueden tener suscripciones.");
           }
         },
       },
     },
     subscription_type: {
-      type: DataTypes.ENUM("mensual" , "anual" , "trimestral"),
+      type: DataTypes.ENUM("mensual", "anual", "trimestral"),
       allowNull: false,
     },
     start_date: {
@@ -70,9 +73,6 @@ Subscription.init(
     access_limit: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      validate: {
-        min: 1,
-      },
     },
     status: {
       type: DataTypes.ENUM("activo", "cancelado"),
@@ -87,18 +87,19 @@ Subscription.init(
   }
 );
 
-// Define the one-to-many relationship with Client
-Subscription.belongsTo(Client, { foreignKey: 'client_name', targetKey: 'name' }); // Associate subscription with a client
-Client.hasMany(Subscription, { foreignKey: 'client_name', sourceKey: 'name' });  // A client can have many subscriptions
+// Relación con Client
+Subscription.belongsTo(Client, { foreignKey: 'client_name', targetKey: 'name' });
+Client.hasMany(Subscription, { foreignKey: 'client_name', sourceKey: 'name' });
 
-// Define the many-to-many relationship with Vehicle
-Subscription.belongsToMany(Vehicle, { 
-  through: SubscriptionVehicle, 
-  foreignKey: 'subscription_id', 
-  otherKey: 'vehicle_plate' 
+// Relación con Vehicle a través de SubscriptionVehicle
+Subscription.belongsToMany(Vehicle, {
+  through: SubscriptionVehicle,
+  foreignKey: 'subscription_id',  // relación desde Subscription
+  otherKey: 'vehicle_plate',      // relación con plate de Vehicle
 });
-Vehicle.belongsToMany(Subscription, { 
-  through: SubscriptionVehicle, 
-  foreignKey: 'vehicle_plate', 
-  otherKey: 'subscription_id' 
+
+Vehicle.belongsToMany(Subscription, {
+  through: SubscriptionVehicle,
+  foreignKey: 'vehicle_plate',    // este campo será STRING
+  otherKey: 'subscription_id',    // este campo será INTEGER
 });

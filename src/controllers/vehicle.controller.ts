@@ -5,32 +5,31 @@ import { Client } from "../models/Client";
 export class VehicleController {
   // Get all vehicles with status "ACTIVE"
   public async getAllVehicles(req: Request, res: Response) {
-    try {
-      const vehicles: VehicleI[] = await Vehicle.findAll({
-        where: { status: 'ACTIVE' },
-      });
-      res.status(200).json({ vehicles });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching vehicles" });
-    }
+  try {
+    const vehicles: VehicleI[] = await Vehicle.findAll(); // sin filtro
+    res.status(200).json({ vehicles });
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching all vehicles" });
   }
+}
 
   // Get a vehicle by ID
   public async getVehicleById(req: Request, res: Response) {
-    try {
-      const { id: pk } = req.params;
-      const vehicle = await Vehicle.findOne({
-        where: { id: pk, status: 'ACTIVE' },
-      });
-      if (vehicle) {
-        res.status(200).json(vehicle);
-      } else {
-        res.status(404).json({ error: "Vehicle not found or inactive" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching vehicle" });
+  try {
+    const { id: pk } = req.params;
+    const vehicle = await Vehicle.findOne({
+      where: { id: pk }, // 👈 Se eliminó el filtro status: 'ACTIVE'
+    });
+
+    if (vehicle) {
+      res.status(200).json(vehicle);
+    } else {
+      res.status(404).json({ error: "Vehicle not found" });
     }
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching vehicle" });
   }
+}
 
   // Create a new vehicle
   public async createVehicle(req: Request, res: Response) {
@@ -62,32 +61,37 @@ export class VehicleController {
 
   // Update a vehicle
   public async updateVehicle(req: Request, res: Response) {
-    const { id: pk } = req.params;
-    const { plate, model, brand, vehicle_type, client_name, status } = req.body;
-    try {
-      let body: VehicleI = {
-        plate,
-        model,
-        brand,
-        vehicle_type,
-        client_name,
-        status,
-      };
+  const { id: pk } = req.params;
+  const { plate, model, brand, vehicle_type, client_name, status } = req.body;
 
-      const vehicleExist = await Vehicle.findOne({
-        where: { id: pk, status: 'ACTIVE' },
-      });
+  try {
+    // Construcción del cuerpo actualizado
+    const body: VehicleI = {
+      plate,
+      model,
+      brand,
+      vehicle_type,
+      client_name,
+      status,
+    };
 
-      if (vehicleExist) {
-        await vehicleExist.update(body);
-        res.status(200).json(vehicleExist);
-      } else {
-        res.status(404).json({ error: "Vehicle not found or inactive" });
-      }
-    } catch (error: any) {
-      res.status(400).json({ error: error.message });
+    // 🔹 Buscar por ID (sin importar si está ACTIVE o INACTIVE)
+    const vehicleExist = await Vehicle.findOne({
+      where: { id: pk },
+    });
+
+    if (vehicleExist) {
+      // 🔹 Actualizar el vehículo
+      await vehicleExist.update(body);
+      res.status(200).json(vehicleExist);
+    } else {
+      res.status(404).json({ error: "Vehicle not found" });
     }
+  } catch (error: any) {
+    res.status(400).json({ error: error.message });
   }
+}
+
 
   // Delete a vehicle physically
   public async deleteVehicle(req: Request, res: Response) {
@@ -108,20 +112,48 @@ export class VehicleController {
 
   // Delete a vehicle logically (change status to "INACTIVE")
   public async deleteVehicleAdv(req: Request, res: Response) {
-    try {
-      const { id: pk } = req.params;
-      const vehicleToUpdate = await Vehicle.findOne({
-        where: { id: pk, status: 'ACTIVE' },
-      });
+  try {
+    const { id: pk } = req.params;
 
-      if (vehicleToUpdate) {
-        await vehicleToUpdate.update({ status: 'INACTIVE' });
-        res.status(200).json({ message: "Vehicle marked as inactive" });
-      } else {
-        res.status(404).json({ error: "Vehicle not found" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error marking vehicle as inactive" });
+    // Buscar el vehículo por ID (sin importar su estado actual)
+    const vehicleToUpdate = await Vehicle.findOne({ where: { id: pk } });
+
+    if (!vehicleToUpdate) {
+      return res.status(404).json({ error: "Vehicle not found" });
     }
+
+    // Si ya está inactivo, avisar que no hay nada que hacer
+    if (vehicleToUpdate.status === 'INACTIVE') {
+      return res.status(400).json({ message: "Vehicle is already inactive" });
+    }
+
+    // Cambiar estado a INACTIVE (borrado lógico)
+    await vehicleToUpdate.update({ status: 'INACTIVE' });
+
+    res.status(200).json({ message: "Vehicle marked as inactive" });
+
+  } catch (error: any) {
+    res.status(500).json({ error: error.message || "Error marking vehicle as inactive" });
   }
+}
+public async getVehiclesByClient(req: Request, res: Response): Promise<void> {
+  try {
+    const { clientName } = req.params;
+
+    const vehicles = await Vehicle.findAll({
+      where: { client_name: clientName }
+    });
+
+    if (!vehicles || vehicles.length === 0) {
+      res.status(404).json({ message: "No se encontraron vehículos para este cliente" });
+      return;
+    }
+
+    res.json(vehicles);
+  } catch (error: any) {
+    console.error("Error obteniendo vehículos por cliente:", error);
+    res.status(500).json({ message: "Error interno del servidor" });
+  }
+}
+
 }

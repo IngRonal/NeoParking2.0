@@ -4,17 +4,16 @@ import { ParkingLot } from "../models/Parking";
 
 export class TariffController {
   // Get all tariffs for a parking lot
-  public async getAllTariffs(req: Request, res: Response) {
-    try {
-      const { parking_lot_name } = req.params; // Get parking lot name from params
-      const tariffs: TariffI[] = await Tariff.findAll({
-        where: { parking_lot_name },
-      });
-      res.status(200).json({ tariffs });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching tariffs" });
-    }
+ public async getAllTariffs(req: Request, res: Response) {
+  try {
+    // Traer todas las tarifas sin filtrar
+    const tariffs: TariffI[] = await Tariff.findAll();
+    res.status(200).json({ tariffs });
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching tariffs" });
   }
+}
+
 
   // Get a tariff by ID
   public async getTariffById(req: Request, res: Response) {

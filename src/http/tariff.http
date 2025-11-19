@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTM3NjkwLCJleHAiOjE3NjI5MzgyOTB9.jGPp-saw1PO2U0E4VjTHR_BJMfZZegC9TVzK8SZNR0s
 
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
@@ -56,26 +56,28 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "parking_lot_name": "Parqueadero Central",
+  "parking_lot_name": "Plaza Central",
   "time_slot_start": "08:00",
   "time_slot_end": "18:00",
-  "tariff_type": "normal",
+  "tariff_type": "diurna",
+  "amount": 5000
 }
 
 ### Actualizar una tarifa
-PATCH {{baseUrl}}/api/tariffs/1
+PATCH {{baseUrl}}/api/tariffs/3
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "parking_lot_name": "Parqueadero Central",
+   "parking_lot_name": "Plaza Central",
   "time_slot_start": "09:00",
-  "time_slot_end": "19:00",
-  "tariff_type": "premium",
+  "time_slot_end": "18:00",
+  "tariff_type": "diurna",
+  "amount": 5000
 }
 
 ### Eliminar una tarifa físicamente
-DELETE {{baseUrl}}/api/tariffs/1
+DELETE {{baseUrl}}/api/tariffs/3
 Authorization: Bearer {{token}}
 
 ### Eliminar una tarifa lógicamente (marcar como INACTIVE)

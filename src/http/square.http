@@ -1,6 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
-
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTM3MDQ5LCJleHAiOjE3NjI5Mzc2NDl9.xsWRRKqih2ovNIn8-7TK7WIEDnBC5_boIG2Hg7x4eVk
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
 ### Obtener todas las plazas libres
@@ -14,7 +13,7 @@ POST {{baseUrl}}/api/squares/public
 Content-Type: application/json
 
 {
-  "parking_lot_name": "Parqueadero Unicenter",
+  "parking_lot_name": "Parqueadero Central",
   "number": 1,
   "plaza_type": "compacta",
   "status": "libre"
@@ -54,7 +53,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "parking_lot_name": "Parqueadero Central",
+  "parking_lot_name": "Plaza Central",
   "number": 1,
   "plaza_type": "compacta",
   "status": "libre"
@@ -66,7 +65,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "parking_lot_name": "Parqueadero Central",
+  "parking_lot_name": "Plaza Central",
   "number": 1,
   "plaza_type": "grande",
   "status": "libre"
@@ -77,5 +76,5 @@ DELETE {{baseUrl}}/api/squares/1
 Authorization: Bearer {{token}}
 
 ### Eliminar una plaza lógicamente
-DELETE {{baseUrl}}/api/squares/1/logic
+DELETE {{baseUrl}}/api/squares/2/logic
 Authorization: Bearer {{token}}

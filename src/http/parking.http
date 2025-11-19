@@ -1,6 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDk5MTY4LCJleHAiOjE3NjA0OTk3Njh9.ujxPSAjuLmelM9-ihoYI5JS-TRSYnlTsatvPD0Y5Btg
-
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTM2ODM2LCJleHAiOjE3NjI5Mzc0MzZ9.FKAEc3okw5LgfjpThgWPIeU41RhOrxELDchzYOaQm00
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
 ### Obtener todos los parquesadero activos
@@ -47,7 +46,7 @@ GET {{baseUrl}}/api/parking-lots
 Authorization: Bearer {{token}}
 
 ### Obtener parqueadero por ID
-GET {{baseUrl}}/api/parking-lots/1
+GET {{baseUrl}}/api/parking-lots/2
 Authorization: Bearer {{token}}
 
 ### Crear un nuevo parqueadero

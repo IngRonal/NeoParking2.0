@@ -10,9 +10,9 @@ POST {{baseUrl}}/api/register
 Content-Type: application/json
 
 {
-  "username": "ronald",
-  "email": "ronald@gmail.com",
-  "password": "123456",
+  "username": "ronal",
+  "email": "ingronal10@gmail.com",
+  "password": "123456789",
   "is_active": "ACTIVE",
   "avatar": "avatar.jpg"
 }
@@ -22,8 +22,8 @@ POST {{baseUrl}}/api/login
 Content-Type: application/json
 
 {
-  "email": "ronal@gmail.com",
-  "password": "12345678"
+  "email": "ingronal10@gmail.com",
+  "password": "123456789"
 }
 
 ### ================== RUTAS CON AUTENTICACIÓN ==================

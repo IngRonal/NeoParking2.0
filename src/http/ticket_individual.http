@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYyOTQxNTcxLCJleHAiOjE3NjI5NDIxNzF9.As-HrbK3cho_a--I2PXjg81yYBNIaloEXc0LpN_DedA
 
 ### ================== RUTAS SIN AUTENTICACIÓN ==================
 
@@ -65,11 +65,11 @@ Content-Type: application/json
 
 {
   "vehicle_plate": "ABC123",
-  "parking_lot_name": "Parqueadero Central",
-  "plaza_number": 5,
+  "parking_lot_name": "Plaza Central",
+  "plaza_number": 1,
   "entry_date": "2025-10-12",
   "entry_time": "08:30",
-  "client_name": "Juan Perez",
+  "client_name": "Beatriz Barraza",
   "vehicle_type": "carro",
   "assigned_plaza": "Piso 1",
   "status": "activo"
@@ -81,14 +81,14 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "vehicle_plate": "ABC123",
-  "parking_lot_name": "Parqueadero Central",
-  "plaza_number": 5,
+ "vehicle_plate": "ABC123",
+  "parking_lot_name": "Plaza Central",
+  "plaza_number": 1,
   "entry_date": "2025-10-12",
-  "entry_time": "09:00",
-  "client_name": "Juan Perez",
+  "entry_time": "08:30",
+  "client_name": "Beatriz Barraza",
   "vehicle_type": "carro",
-  "assigned_plaza": "Piso 1",
+  "assigned_plaza": "Piso 2",
   "status": "activo"
 }
 

@@ -8,16 +8,18 @@ import { Client } from "../models/Client"; // Importing Client model to check cl
 export class LiquidationController {
   // Get all liquidations with status "pendiente"
   public async getAllLiquidations(req: Request, res: Response) {
-    try {
-      const liquidations: LiquidationI[] = await Liquidation.findAll({
-        where: { payment_status: 'pendiente' },
-        include: [TicketSubscription, TicketIndividual, Tariff], // Include related data
-      });
-      res.status(200).json({ liquidations });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching liquidations" });
-    }
+  try {
+    const liquidations: LiquidationI[] = await Liquidation.findAll({
+      include: [TicketSubscription, TicketIndividual, Tariff], 
+      order: [['id', 'DESC']] // Opcional: ordena de más reciente a más antiguo
+    });
+
+    res.status(200).json({ liquidations });
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching liquidations" });
   }
+}
+
 
   // Get a liquidation by ID
   public async getLiquidationById(req: Request, res: Response) {

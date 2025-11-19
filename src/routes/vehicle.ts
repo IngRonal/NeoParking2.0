@@ -10,6 +10,10 @@ export class VehicleRoutes {
     app.route("/api/vehicles/public")
       .get(this.vehicleController.getAllVehicles)
       .post(this.vehicleController.createVehicle);
+    
+// GET /api/vehicles/client/:clientName
+app.get('/api/vehicles/by-client/:clientName', this.vehicleController.getVehiclesByClient);
+
 
     app.route("/api/vehicles/public/:id")
       .get(this.vehicleController.getVehicleById)

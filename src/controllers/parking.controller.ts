@@ -4,32 +4,32 @@ import { ParkingLot, ParkingLotI } from "../models/Parking";
 export class ParkingLotController {
   // Get all parking lots with status "ACTIVE"
   public async getAllParkingLots(req: Request, res: Response) {
-    try {
-      const parkingLots: ParkingLotI[] = await ParkingLot.findAll({
-        where: { status: 'ACTIVE' },
-      });
-      res.status(200).json({ parkingLots });
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching parking lots" });
-    }
+  try {
+    const parkingLots: ParkingLotI[] = await ParkingLot.findAll();
+    res.status(200).json({ parkingLots });
+  } catch (error: any) {
+    res.status(500).json({ error: "Error fetching parking lots: " + error.message });
   }
+}
 
-  // Get a parking lot by ID
+
   public async getParkingLotById(req: Request, res: Response) {
-    try {
-      const { id: pk } = req.params;
-      const parkingLot = await ParkingLot.findOne({
-        where: { id: pk, status: 'ACTIVE' },
-      });
-      if (parkingLot) {
-        res.status(200).json(parkingLot);
-      } else {
-        res.status(404).json({ error: "Parking lot not found or inactive" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching parking lot" });
+  try {
+    const { id: pk } = req.params;
+    const parkingLot = await ParkingLot.findOne({
+      where: { id: pk },
+    });
+
+    if (parkingLot) {
+      res.status(200).json(parkingLot); // devuelve solo los datos del parking
+    } else {
+      res.status(404).json({ error: "Parking lot not found or inactive" });
     }
+  } catch (error: any) {
+    res.status(500).json({ error: error.message || "Error fetching parking lot" });
   }
+}
+
 
   // Create a new parking lot
   public async createParkingLot(req: Request, res: Response) {
@@ -64,8 +64,8 @@ export class ParkingLotController {
       };
 
       const parkingLotExist = await ParkingLot.findOne({
-        where: { id: pk, status: 'ACTIVE' },
-      });
+  where: { id: pk },
+});
 
       if (parkingLotExist) {
         await parkingLotExist.update(body);
